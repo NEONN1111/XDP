@@ -1,7 +1,7 @@
 {
 	"id":"xdp_emp",
 	"type":"STAT_MOD",
-	"aiType":"EMP",
+	"aiType":"WEAPON_BOOST",
     "statsScript":"neon.xdp.data.shipsystems.XDP_empStats",
 	
 	"range":1000,

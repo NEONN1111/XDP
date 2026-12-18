@@ -5,7 +5,7 @@
 	"jars":["jars/XDP.jar"],
 	"version":"0.5",
 	"description":"A small, gradually growing collection of ships. Credit to Minideth3, TouchOfVanilla, Histidine, USC, Corvus, The StarSector subreddit, and many others for script help, feedback, and support during the mod's development. Enjoy!",
-	"gameVersion":"0.98a-RC5",
+	"gameVersion":"0.98.5a-RC4",
         "dependencies": [
 		{
 			"id": "MagicLib",
