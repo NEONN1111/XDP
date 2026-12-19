@@ -44,7 +44,7 @@ Bazooka (L),xdp_symbiant_launcher_left,0,,1000,1200,,1500,,30,20,6,,,,HIGH_EXPLO
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 #TRINARCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-Luminance Autofab,xdp_luminancebay,6,,1200000,4000,,200,,500,10,120,3,0.0625,1,ENERGY,,,0,3,,,,,,,,500,500,10,3000,,,"DO_NOT_AIM, DO_NOT_CONSERVE, SYSTEM","restricted, damage_special",,Explorarium,,Autofab,,,,,Each activation deploys an Intus-class frigate.,Intus-Class,,,TRUE,
+Luminance Autofab,xdp_luminancebay,6,,1200000,4000,,200,,500,10,120,3,0.0625,1,ENERGY,,,0,3,,,,,,,,500,500,10,3000,,,"DO_NOT_AIM, DO_NOT_CONSERVE, SYSTEM","restricted, damage_special",,Explorarium,,Autofab,,,,,Each activation deploys an Intus-class frigate.,Intus-class,,,TRUE,
 FLUX DECO 1,xdp_flux_spin1,,,,,,,,,300,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,"no_drop, no_drop_salvage, restricted",,,,,,,,,,,,,,43
 FLUX DECO 2,xdp_flux_spin2,,,,,,,,,400,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,"no_drop, no_drop_salvage, restricted",,,,,,,,,,,,,,43
 FLUX DECO 3,xdp_flux_spin3,,,,,,,,,400,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,"no_drop, no_drop_salvage, restricted",,,,,,,,,,,,,,43
@@ -60,3 +60,5 @@ Inachus Deco 2,xdp_inachus_deco2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 #REPLEVIN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Salvage Beam,xdp_replevin_builtin,1,,4500,900,500,,,0,20,20,,,,HIGH_EXPLOSIVE,,300,0.1,0.1,,,,,,,2400,,,,,,,SYSTEM,"beam20, LR, no_drop, no_drop_salvage, restricted",,Explorarium,,Anti Armor,,,,,,,,,,24
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XDP vector Controller,xdp_vectorEngineController,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,SYSTEM,"no_drop, no_drop_salvage",,,,,,,,,,,,,,

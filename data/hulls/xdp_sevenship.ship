@@ -25,7 +25,7 @@
     "WS0016": "xdp_connector_steam",
     "WS0017": "xdp_connector_steam",
     "WS0019": "xdp_connector_steam",
-    "WS0020": "nsp_vectorEngineController"
+    "WS0020": "xdp_vectorEngineController"
   },
   "weaponSlots": [
     {
