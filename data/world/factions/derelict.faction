@@ -3,32 +3,7 @@
 	# multiplier for how often hulls show up in the faction's fleets
 	"hullFrequency":{
         "hulls":{
-			"xdp_superderelict":0.23,
-			"xdp_derelict_blockhead":0.28,
-			"xdp_derelict_messenger":0.65,
-                        "xdp_hermod":0.21,
-                        "xdp_trinarch":0.1,
-                        "xdp_luminance":0.3,
-                        "xdp_siegecarrier":2,
-                        "xdp_rampartcarrier":0.6,
-                        "xdp_nemetor":0.1,
-                        "xdp_carrierplatform":0.9,
-                        "xdp_derelictvanguard":0.7,
-                        "xdp_derelictpursuit":3,
-					    "xdp_derelictpursuit2":4,
-						"xdp_derelictpursuit3":1,
-                        "xdp_gleam":0.3,
-                        "xdp_parasite":0.7,
-                        "xdp_recluse":0.7,
-						"xdp_superderelict_carrier":0.7,
-						"xdp_sevenship":2,
-						"xdp_cargoplatform":3,
-						"xdp_cargoplatform2":4,
-						"xdp_replevin":3,
-						"xdp_silo":2,
-						"xdp_perun":2,
-						
-						
+
         },
     },
     "knownShips":{
@@ -36,40 +11,41 @@
             "xdp_superderelict",
 			"xdp_derelict_blockhead",
 			"xdp_derelict_messenger",
-                        "xdp_hermod",
-                        "xdp_trinarch",
-                        "xdp_luminance",
-                        "xdp_rampartcarrier",
-                        "xdp_siegecarrier",
-                        "xdp_nemetor",
-                        "xdp_carrierplatform",
-                        "xdp_derelictvanguard",
-                        "xdp_derelictpursuit",
-                        "xdp_gleam",
-                        "xdp_parasite",
-                        "xdp_recluse",
-						"xdp_perun",
-						"xdp_silo",
-						"xdp_cargoplatform",
-						"xdp_derelictpursuit2",
-						"xdp_cargoplatform2",
-						"xdp_replevin",
-						"xdp_derelictpursuit3",
-						"xdp_superderelict_carrier",],
-         },
+            "xdp_hermod",
+            "xdp_trinarch",
+            "xdp_luminance",
+            "xdp_rampartcarrier",
+            "xdp_siegecarrier",
+            "xdp_nemetor",
+            "xdp_carrierplatform",
+            "xdp_derelictvanguard",
+            "xdp_derelictpursuit",
+            "xdp_gleam",
+            "xdp_parasite",
+            "xdp_recluse",
+			"xdp_perun",
+			"xdp_silo",
+			"xdp_cargoplatform",
+			"xdp_derelictpursuit2",
+			"xdp_cargoplatform2",
+			"xdp_replevin",
+			"xdp_derelictpursuit3",
+			"xdp_superderelict_carrier",
+			],
+        },
 	"priorityShips":{
 		"tags":[],
 		"hulls":[
 		],
 	},
 	"knownFighters":{
-		"tags":["hegemony"],
+		"tags":[],
 		"fighters":[
 			"xdp_gun_platform",
-                        "xdp_gun_platform2",
-                        "xdp_gun_platform3",
-                        "xdp_derelictbomber",
-                        "xdp_derelictfighter",
+            "xdp_gun_platform2",
+            "xdp_gun_platform3",
+            "xdp_derelictbomber",
+            "xdp_derelictfighter",
 		],
 	},
 
@@ -189,18 +165,13 @@
 		"aggression":2,
 		
 		"combatFreighterProbability":0,     				# instead of some portion of the freighters in a fleet
-		"combatFreighterCombatUseFraction":1,				# as part of the normal combat lineup
+		"combatFreighterCombatUseFraction":0.25,				# as part of the normal combat lineup
 		"combatFreighterCombatUseFractionWhenPriority":1,   # as part of normal combat lineup, when marked as priority ship
 		"autofitRandomizeProbability":0.75,
 
 		"commanderSkillsShuffleProbability":0,
 		"commanderSkills":[
 		],
-	},
-	"shipRoles":{
-		"derelictMothership":{
-			"station_derelict_survey_mothership_Standard":10,
-		},
 	},
 	"illegalCommodities":[
 	],
@@ -214,7 +185,6 @@
 		"encounter_hostile":"xdp_derelict_enc_hostile",
 		"encounter_friendly":"xdp_derelict_enc_friendly",
 	},
-	#"internalComms":"hegemony_internal",
 	"portraits":{
 		"standard_male":[
 			"graphics/portraits/portrait_ai1b.png",
@@ -230,11 +200,5 @@
 		},
 		"posts":{
 		},
-	},
-	"custom":{
-		"engageWhenEvenStrength":true,
-		"allowsTraxdp_onderOffTrade":true, # to prevent cargoscan dialog from "patrols"
-		"postsNoBounties":true,
-		"fightToTheLast":true, # order a full assault instead of retreating, in most cases
 	},
 },

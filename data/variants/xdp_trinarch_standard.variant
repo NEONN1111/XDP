@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_trinarch_standard",
   "hullId": "xdp_trinarch",
-  "displayName": "Standard",
+  "displayName": "Hubship",
   "goalVariant": true,
   "fluxCapacitors": 30,
   "fluxVents": 43,

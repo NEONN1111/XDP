@@ -43,7 +43,7 @@ public class XDP_HoldoutDemandNegator implements EconomyUpdateListener, EveryFra
 			int supply = Math.max(1, d - a);
 			String desc = "Scavenged and re-used";
 			if (commodityId.equals(Commodities.VOLATILES)) {
-				desc = "Mined from Gor's Little Lie";
+				desc = "Harvested from in-system";
 			} else if (commodityId.contains(Commodities.ORE)) {
 				desc = "Mined from asteroids";
 			} else if (commodityId.equals(Commodities.FUEL)) {

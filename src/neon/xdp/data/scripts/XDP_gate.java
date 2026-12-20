@@ -33,7 +33,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		Vector2f location  = new Vector2f(-41517, -22061);
 
 		StarSystemAPI system = Global.getSector().createStarSystem("Vigil");
-		system.setName("Vigil");
+		//system.setName("Vigil");
 		system.getLocation().set(location);
 		system.initNonStarCenter();
 		system.generateAnchorIfNeeded();
@@ -45,11 +45,6 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		system.setBackgroundTextureFilename("graphics/backgrounds/background4.jpg");
 
 		//In the Abyss
-
-
-		HyperspaceTerrainPlugin hyperTerrain = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
-		NebulaEditor editor = new NebulaEditor(hyperTerrain);
-		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, 200, 0, 360f);
 
 		//Vigil Star
 		PlanetAPI gate = system.initStar("xdp_gate", // unique id for this star
@@ -296,7 +291,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		// BEGIN FORGESHIP
 		//
 
-		SectorEntityToken station = system.addCustomEntity("xdp_holdout", "Active Derelict Mothership", "xdp_mothership", Factions.DERELICT);
+		SectorEntityToken station = system.addCustomEntity("xdp_holdout", "Active Survey Mothership", "xdp_mothership", Factions.DERELICT);
 		station.setCircularOrbitPointingDown(system.getEntityById("xdp_fueldepot"), 45, 650, 50);
 		station.setSensorProfile(1f);
 		station.setDiscoverable(true);
@@ -330,14 +325,14 @@ public class XDP_gate implements SectorGeneratorPlugin {
 
 		market.getMemoryWithoutUpdate().set("$noBar", true);
 
-		// forgeship submarket has no tariff tho
+		// mothership submarket has no tariff tho
 		market.getTariff().modifyFlat("default_tariff", market.getFaction().getTariffFraction());
 
 		station.setMarket(market);
 
 		market.setEconGroup(market.getFactionId());
 		market.getMemoryWithoutUpdate().set(DecivTracker.NO_DECIV_KEY, true);
-		market.addTag(Tags.MARKET_NO_OFFICER_SPAWN); // otherwise we get "human" Dustkeeper officers/admins
+		market.addTag(Tags.MARKET_NO_OFFICER_SPAWN); // otherwise we get "human" officers/admins
 
 		market.reapplyIndustries();
 
@@ -368,6 +363,13 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		// END FORGESHIP
 		//
 
+		HyperspaceTerrainPlugin plugin = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
+		NebulaEditor editor = new NebulaEditor(plugin);
+		float minRadius = plugin.getTileSize() * 2f;
+
+		float radius = system.getMaxRadiusInHyperspace();
+		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, radius + minRadius * 0.5f, 0, 360f);
+		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, radius + minRadius, 0, 360f, 0.25f);
 
 	}
 

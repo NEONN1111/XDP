@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_trinarch_right_standard",
   "hullId": "xdp_trinarch_right",
-  "displayName": "Standard",
+  "displayName": "Drone",
   "goalVariant": true,
   "fluxCapacitors": 24,
   "fluxVents": 30,

@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_superderelictfighter_standard",
   "hullId": "xdp_superderelictfighter",
-  "displayName": "Standard",
+  "displayName": "Heavy Fighter",
   "goalVariant": true,
   "fluxCapacitors": 0,
   "fluxVents": 0,

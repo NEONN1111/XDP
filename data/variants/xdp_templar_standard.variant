@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_templar_standard",
   "hullId": "xdp_templar",
-  "displayName": "Enforcement",
+  "displayName": "Watchful",
   "goalVariant": true,
   "fluxCapacitors": 30,
   "fluxVents": 40,
