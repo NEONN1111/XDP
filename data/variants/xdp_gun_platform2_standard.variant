@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_gun_platform2_standard",
   "hullId": "xdp_gun_platform2",
-  "displayName": "Thumper",
+  "displayName": "Artillery Drone",
   "goalVariant": true,
   "fluxCapacitors": 0,
   "fluxVents": 0,

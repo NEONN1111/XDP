@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_gun_platform3_standard",
   "hullId": "xdp_gun_platform3",
-  "displayName": "Flak",
+  "displayName": "Defense Drone",
   "goalVariant": true,
   "fluxCapacitors": 0,
   "fluxVents": 0,
