@@ -12,21 +12,13 @@
   "shieldRadius": 45.5,
   "viewOffset": 0,
   "builtInMods": [
-    "automated",
-    "targetingunit"
+    "no_weapon_flux"
   ],
-  "builtInWeapons": {
-    "WS0002": "arbalest",
-    "WS0003": "lightdualac",
-    "WS0004": "lightdualac",
-    "WS0005": "lightdualac",
-    "WS0009": "arbalest"
-  },
   "weaponSlots": [
     {
       "id": "WS0003",
       "size": "SMALL",
-      "type": "BUILT_IN",
+      "type": "UNIVERSAL",
       "mount": "HIDDEN",
       "arc": 5,
       "angle": 0,
@@ -35,7 +27,7 @@
     {
       "id": "WS0004",
       "size": "SMALL",
-      "type": "BUILT_IN",
+      "type": "UNIVERSAL",
       "mount": "HIDDEN",
       "arc": 5,
       "angle": -0,
@@ -44,7 +36,7 @@
     {
       "id": "WS0005",
       "size": "SMALL",
-      "type": "BUILT_IN",
+      "type": "UNIVERSAL",
       "mount": "HIDDEN",
       "arc": 5,
       "angle": 0,
@@ -53,7 +45,7 @@
     {
       "id": "WS0002",
       "size": "MEDIUM",
-      "type": "BUILT_IN",
+      "type": "BALLISTIC",
       "mount": "HIDDEN",
       "arc": 5,
       "angle": 0,
@@ -62,7 +54,7 @@
     {
       "id": "WS0009",
       "size": "MEDIUM",
-      "type": "BUILT_IN",
+      "type": "BALLISTIC",
       "mount": "HIDDEN",
       "arc": 5,
       "angle": -0,

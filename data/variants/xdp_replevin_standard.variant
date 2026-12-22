@@ -1,42 +1,35 @@
 {
-  "variantId": "xdp_replevin_standard",
-  "hullId": "xdp_replevin",
-  "displayName": "Standard",
-  "goalVariant": true,
-  "fluxCapacitors": 0,
-  "fluxVents": 5,
-  "quality": 1,
-  "permaMods": [],
-  "hullMods": [
-    "armoredweapons",
-    "dedicated_targeting_core"
-  ],
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0001": "xdp_replevin_builtin"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0002": "miningblaster"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0003": "vulcan",
-        "WS0004": "vulcan"
-      }
-    }
-  ],
-  "modules": [],
-  "wings": [
-    "xdp_derelictfighter"
-  ]
+    "displayName": "Standard",
+    "fluxCapacitors": 10,
+    "fluxVents": 11,
+    "goalVariant": true,
+    "hullId": "xdp_replevin",
+    "hullMods": [
+        "armoredweapons",
+        "dedicated_targeting_core"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "xdp_replevin_standard",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS0001": "xdp_replevin_builtin"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS0002": "miningblaster"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0003": "vulcan",
+                "WS0004": "vulcan"
+            }
+        }
+    ],
+    "wings": ["xdp_derelictfighter"]
 }

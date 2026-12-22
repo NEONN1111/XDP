@@ -174,19 +174,19 @@ public class XDP_domain_era extends BaseHullMod {
 	@Override
 	public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
 
-		tooltip.addPara("This vessel is, at glance, a member of the %s. There are, however, glaring differences.", 15f, Color.ORANGE, "Domain Explorarium");
+		tooltip.addPara("This vessel is, at glance, a member of the %s. There are, however, a number of glaring differences.", 15f, Color.ORANGE, "Domain Explorarium");
 
 
-		tooltip.addPara("Negative effects of D-Mods are reduced by %s, and the vessel is less likely to acquire them in combat.", 15f, Color.ORANGE, "30%");
+		tooltip.addPara("Negative effects of D-mods are reduced by %s, and the vessel is less likely to acquire them in combat.", 15f, Color.ORANGE, "30%");
 
 
 		tooltip.addPara("Weapon costs are reduced by %s/%s/%s, in order of Large, Medium and Small, respectively.", 15f, Color.ORANGE, "4", "2", "1");
 
 
-		tooltip.addPara("%s when this ship falls below %s of it's hull level, it will engage a temporay emergency repair protocol, briefly shunting the vessel into an alternate reality before emerging violently. Max speed, energy weapon damage, shield speed and raise rate are all augmented during this period. This system cannot activate if the vessel is %s.", 15f, Color.ORANGE, "Emergency Repair:", "33%", "overloaded");
+		tooltip.addPara("%s when this ship falls below %s hull, it will engage a temporary emergency repair protocol, briefly shunting the vessel into an alternate reality before re-emerging violently. Max speed, energy weapon damage, shield speed and raise rate are all augmented during this period. This system cannot activate if the vessel is %s.", 15f, Color.ORANGE, "Emergency Repair:", "33%", "overloaded");
 
 
-		tooltip.addPara("%s: Missiles weapons gain ammo regeneration equal to %s of their maximum ammo per minute.", 15f, Color.ORANGE, "Missile Forge", "10%");
+		tooltip.addPara("%s: Missile weapons gain ammo regeneration equal to %s of their maximum ammo per minute.", 15f, Color.ORANGE, "Missile Forge", "10%");
 
 
 		// tooltip.addPara("Missile fire rate is increased %s, and missile damage is reduced by %s.", 15f, Color.ORANGE, "significantly", "50%");

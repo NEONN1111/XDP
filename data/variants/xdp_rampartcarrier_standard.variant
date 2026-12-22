@@ -1,49 +1,40 @@
 {
-  "variantId": "xdp_rampartcarrier_standard",
-  "hullId": "xdp_rampartcarrier",
-  "displayName": "Standard",
-  "goalVariant": true,
-  "fluxCapacitors": 0,
-  "fluxVents": 1,
-  "quality": 1,
-  "permaMods": [],
-  "hullMods": [
-    "armoredweapons",
-    "insulatedengine",
-    "targetingunit"
-  ],
-  "weaponGroups": [
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 002": "squall"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS 003": "heavyac",
-        "WS 004": "heavyac"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0001": "harpoonpod"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    }
-  ],
-  "modules": [],
-  "wings": [
-    "xdp_gun_platform",
-    "xdp_gun_platform2"
-  ]
+    "displayName": "Standard",
+    "fluxCapacitors": 2,
+    "fluxVents": 5,
+    "goalVariant": true,
+    "hullId": "xdp_rampartcarrier",
+    "hullMods": [
+        "armoredweapons",
+        "insulatedengine",
+        "targetingunit",
+        "heavyarmor"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "xdp_rampartcarrier_standard",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 002": "squall"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 003": "heavyac",
+                "WS 004": "heavyac"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS0001": "harpoonpod"}
+        }
+    ],
+    "wings": [
+        "xdp_gun_platform",
+        "xdp_gun_platform2"
+    ]
 }

@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_gun_platform3_standard",
   "hullId": "xdp_gun_platform3",
-  "displayName": "Defense Drone",
+  "displayName": "Platform",
   "goalVariant": true,
   "fluxCapacitors": 0,
   "fluxVents": 0,

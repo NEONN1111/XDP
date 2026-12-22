@@ -12,7 +12,6 @@
   "shieldRadius": 0,
   "viewOffset": 0,
   "builtInMods": [
-    "automated"
   ],
   "builtInWeapons": {
     "WS0001": "hammer_single",

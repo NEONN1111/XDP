@@ -1,83 +1,77 @@
 {
-  "variantId": "xdp_superderelict_carrier_standard",
-  "hullId": "xdp_superderelict_carrier",
-  "displayName": "Standard",
-  "goalVariant": true,
-  "fluxCapacitors": 15,
-  "fluxVents": 50,
-  "quality": 1,
-  "permaMods": [],
-  "hullMods": [
-    "armoredweapons",
-    "blast_doors"
-  ],
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS0003": "typhoon",
-        "WS0004": "typhoon"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0008": "plasma",
-        "WS0010": "plasma"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0005": "ionpulser",
-        "WS0006": "ionpulser"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0001": "pulselaser",
-        "WS0002": "pulselaser"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0011": "locust",
-        "WS0012": "locust"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0007": "pdlaser",
-        "WS0009": "pdlaser",
-        "WS0013": "pdlaser",
-        "WS0014": "pdlaser",
-        "WS0015": "pdlaser",
-        "WS0016": "pdlaser",
-        "WS0017": "pdlaser",
-        "WS0018": "pdlaser",
-        "WS0019": "guardian"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    }
-  ],
-  "modules": [],
-  "wings": [
-    "xdp_superderelictfighter",
-    "xdp_superderelictfighter",
-    "xdp_superderelictfighter",
-    "xdp_superderelictfighter"
-  ]
+    "displayName": "Standard",
+    "fluxCapacitors": 35,
+    "fluxVents": 50,
+    "goalVariant": true,
+    "hullId": "xdp_superderelict_carrier",
+    "hullMods": [
+        "armoredweapons",
+        "blast_doors"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "xdp_superderelict_carrier_standard",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS0003": "typhoon",
+                "WS0004": "typhoon"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0008": "plasma",
+                "WS0010": "plasma"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0005": "ionpulser",
+                "WS0006": "ionpulser"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "pulselaser",
+                "WS0002": "pulselaser"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0011": "locust",
+                "WS0012": "locust"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0007": "pdlaser",
+                "WS0009": "pdlaser",
+                "WS0013": "pdlaser",
+                "WS0014": "pdlaser",
+                "WS0015": "pdlaser",
+                "WS0016": "pdlaser",
+                "WS0017": "pdlaser",
+                "WS0018": "pdlaser",
+                "WS0019": "guardian"
+            }
+        }
+    ],
+    "wings": [
+        "xdp_superderelictfighter",
+        "xdp_superderelictfighter",
+        "xdp_superderelictfighter",
+        "xdp_superderelictfighter"
+    ]
 }

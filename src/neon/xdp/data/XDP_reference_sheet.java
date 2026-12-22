@@ -9,12 +9,6 @@ public class XDP_reference_sheet {
 
 
 
-
-    public static final String XDP_AISWITCHAUTOMATED = "XDP_aiswitch_auto";
-    public static final String XDP_AISWITCHMANUAL = "XDP_aiswitch_manual";
-
-
-
     public XDP_reference_sheet() {
 
     }

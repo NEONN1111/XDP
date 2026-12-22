@@ -15,7 +15,8 @@
     "automated",
     "delicate",
     "xdp_supercomputer",
-    "xdp_linkedhull"
+    "xdp_linkedhull",
+    "always_detaches"
   ],
   "builtInWings": [
     "xdp_cardinal",

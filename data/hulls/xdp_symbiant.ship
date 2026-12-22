@@ -12,7 +12,6 @@
   "shieldRadius": 82.5,
   "viewOffset": 0,
   "builtInMods": [
-    "xdp_aiswitch",
     "xdp_shield",
     "xdp_shield_arcing",
     "xdp_fightercoll",
@@ -21,7 +20,7 @@
 	"xdp_rage_mod"
   ],
   "builtInWeapons": {
-    "xdp_symbiant_left_arm": "xdp_symbiant_left_arm",
+    "xdp_symbiant_left_arm": "xdp_symbiant_left_arm",
     "SMB_LEGS": "xdp_symbiant_legs",
     "WS0001": "chaingun",
     "WS0002": "chaingun",
@@ -59,7 +58,7 @@
       "locations": [6.5, -47]
     },
     {
-      "id": "xdp_symbiant_left_arm",
+      "id": "xdp_symbiant_left_arm",
       "size": "LARGE",
       "type": "BUILT_IN",
       "mount": "TURRET",

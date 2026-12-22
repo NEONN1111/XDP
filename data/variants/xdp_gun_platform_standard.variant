@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_gun_platform_standard",
   "hullId": "xdp_gun_platform",
-  "displayName": "Artillery Drone",
+  "displayName": "Platform",
   "goalVariant": true,
   "fluxCapacitors": 0,
   "fluxVents": 0,

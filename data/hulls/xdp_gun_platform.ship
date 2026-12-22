@@ -12,7 +12,6 @@
   "shieldRadius": 30,
   "viewOffset": 0,
   "builtInMods": [
-    "automated"
   ],
   "builtInWeapons": {
     "WS0001": "heavyac",

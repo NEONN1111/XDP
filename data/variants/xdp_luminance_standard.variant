@@ -1,60 +1,34 @@
 {
-  "variantId": "xdp_luminance_standard",
-  "hullId": "xdp_luminance",
-  "displayName": "Standard",
-  "goalVariant": true,
-  "fluxCapacitors": 16,
-  "fluxVents": 20,
-  "quality": 1,
-  "permaMods": [],
-  "hullMods": [
-    "targetingunit",
-    "autorepair"
-  ],
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS0009": "xdp_mass_annihilator"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS0001": "irpulse",
-        "WS0002": "irpulse",
-        "WS0004": "irpulse",
-        "WS0005": "irpulse"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    }
-  ],
-  "modules": [],
-  "wings": []
+    "displayName": "Standard",
+    "fluxCapacitors": 15,
+    "fluxVents": 20,
+    "goalVariant": true,
+    "hullId": "xdp_luminance",
+    "hullMods": [
+        "targetingunit",
+        "autorepair",
+        "stabilizedshieldemitter",
+        "hardenedshieldemitter",
+        "fluxdistributor"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "xdp_luminance_standard",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {"WS0009": "xdp_mass_annihilator"}
+        },
+        {
+            "autofire": true,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS0001": "irpulse",
+                "WS0002": "irpulse",
+                "WS0004": "irpulse",
+                "WS0005": "irpulse"
+            }
+        }
+    ]
 }

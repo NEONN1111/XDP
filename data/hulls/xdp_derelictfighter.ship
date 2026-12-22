@@ -11,6 +11,8 @@
   "shieldCenter": [0, -0],
   "shieldRadius": 23,
   "viewOffset": 0,
+  "builtInMods": [
+  ],
   "builtInWeapons": {
     "WS0001": "vulcan",
     "WS0002": "vulcan",
