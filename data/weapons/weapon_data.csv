@@ -32,7 +32,7 @@ Rotor 2,xdp_perun_rotor2,,,,,,,,,-35,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 #CRENELLATION,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Crenellation Cover,xdp_object_777_cover,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,,,,,,,,,,,,,,,42.5
-Disabler Carbine,xdp_sevenrifle,1,,3500,1200,,300,,25,25,9999,30,2.5,30,KINETIC,150,,0.1,0.5,3,0.08,0,6,1,5,,700,,,100,,,,"kinetic14, no_drop, no_drop_salvage, restricted, codex_unlockable",,Explorarium,,Anti Shield,,,,,,,,,,7.4
+Disabler Carbine,xdp_sevenrifle,1,,3500,1200,,300,,25,25,9999,30,2.5,30,KINETIC,150,,0.1,0.5,3,0.08,0,6,1,5,,700,,,100,,,"SYSTEM, SHOW_IN_CODEX","kinetic14, no_drop, no_drop_salvage, restricted, codex_unlockable",,Explorarium,,Anti Shield,,,,,,,,,,7.4
 Voltaic Caster,xdp_sevenballgun,1,,3000,1200,,100,500,,20,,,,,ENERGY,500,,0.98,5,,,0,0,0,0,,300,,5,300,,,"SYSTEM, SHOW_IN_CODEX","restricted, codex_unlockable, energy7, strike3, no_drop, no_drop_salvage",,Explorarium,,Suppression,,,,,"Projectile fires EMP arcs at nearby enemy targets while traveling. The damage shown is for the EMP arcs, the projectile itself does not deal damage and will pass over ships. Projectile slows down while passing over hostile ships.",,,,TRUE,7.41
 ,xdp_connector_steam,,,,100,,100,,,,,,,,FRAGMENTATION,0,,,1.5,100,0.05,,,,,,500,,,,,,SYSTEM,"no_drop, no_drop_salvage, codex_unlockable",,,,,,,,,,,,,,
 #SYMBIANT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
