@@ -13,11 +13,11 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import neon.xdp.data.plugins.secgen.XDP_InvictaSystemGen;
 import neon.xdp.data.scripts.*;
+import neon.xdp.data.scripts.campaign.ids.XDP_People;
 import org.dark.shaders.util.ShaderLib;
 import org.apache.log4j.Logger;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class XDPModPlugin extends BaseModPlugin {
     public static boolean hasMagicLib = false;
@@ -69,7 +69,7 @@ public class XDPModPlugin extends BaseModPlugin {
     public void onNewGameAfterProcGen() {
         log.info("XDPModPlugin onNewGameAfterProcGen called");
 
-        // NSP content
+        // XDP content
         SectorAPI sector = Global.getSector();
         ArrayList<String> tagBL = new ArrayList<>();
         tagBL.add(Tags.THEME_HIDDEN);

@@ -9,7 +9,7 @@ public class XDP_IDs {
 	public static final String XDP = "XDP";
 
 	public static final String INVICTA_CORE = "xdp_invicta_core";
-
+    public static final String STEADFAST_CORE = "xdp_steadfast_core";
 
 	public static final String MEM_DAYS_WITH_INVICTA = "$xdp_timeWithInvicta";
 	public static final String MEM_NUM_INVICTA_THOUGHTS = "$xdp_numInvictaThoughts"; // only random ones

@@ -11,7 +11,7 @@ import com.fs.starfarer.api.ui.IntelUIAPI;
 import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import neon.xdp.data.scripts.XDP_People;
+import neon.xdp.data.scripts.campaign.ids.XDP_People;
 import org.lwjgl.input.Keyboard;
 
 import java.awt.*;

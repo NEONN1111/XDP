@@ -14,16 +14,13 @@ import com.fs.starfarer.api.impl.campaign.terrain.MagneticFieldTerrainPlugin;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.impl.campaign.procgen.NebulaEditor;
-import neon.xdp.data.plugins.XDPModPlugin;
 import neon.xdp.data.scripts.campaign.ids.XDP_IDs;
+import neon.xdp.data.scripts.campaign.ids.XDP_People;
 import neon.xdp.data.scripts.world.vigil.XDP_HoldoutDemandNegator;
-import org.apache.log4j.Logger;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicCampaign;
 
 import java.awt.*;
-
-import static com.fs.starfarer.api.impl.campaign.ids.Commodities.ALPHA_CORE;
 
 public class XDP_gate implements SectorGeneratorPlugin {
 	public static String NOT_RANDOM_MISSION_TARGET = "$not_random_mission_target";
@@ -344,13 +341,15 @@ public class XDP_gate implements SectorGeneratorPlugin {
 			storage.setPlayerPaidToUnlock(true);
 		}
 
-		CommDirectoryAPI directory = market.getCommDirectory();
+		//CommDirectoryAPI directory = market.getCommDirectory();
 		//directory.addPerson(XDP_People.getPerson(XDP_People.INVICTA));
+		//directory.addPerson(XDP_People.getPerson(XDP_People.STEADFAST));
 
 		//XDP_People.getPerson(XDP_People.INVICTA).setMarket(market);
+		//XDP_People.getPerson(XDP_People.STEADFAST).setMarket(market);
 
-		// put in Cerulean as the admin
-		market.setAdmin(XDP_People.getPerson(ALPHA_CORE));
+		// put in Steadfast as the admin
+		//market.setAdmin(XDP_People.getPerson(XDP_People.STEADFAST));
 
 		// need a script to automatically fulfil Holdout's demand (akin to pirate bases' "Brought in by raiders")
 		Global.getSector().getEconomy().addUpdateListener(new XDP_HoldoutDemandNegator(market));
