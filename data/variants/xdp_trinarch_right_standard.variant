@@ -1,14 +1,18 @@
 {
     "displayName": "Starboard",
-    "fluxCapacitors": 24,
-    "fluxVents": 30,
+    "fluxCapacitors": 9,
+    "fluxVents": 10,
     "goalVariant": true,
     "hullId": "xdp_trinarch_right",
     "hullMods": [
         "armoredweapons",
+        "autorepair",
         "pointdefenseai",
         "fluxbreakers",
-        "reinforcedhull"
+        "reinforcedhull",
+        "heavyarmor",
+        "blast_doors",
+        "ecm"
     ],
     "permaMods": [],
     "sMods": [],
@@ -17,38 +21,38 @@
         {
             "autofire": true,
             "mode": "LINKED",
-            "weapons": {"WS0017": "hveldriver"}
+            "weapons": {
+                "WS0017": "gravitonbeam",
+                "WS0019": "gravitonbeam"
+            }
         },
         {
-            "autofire": false,
-            "mode": "ALTERNATING",
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS0006": "guardian"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
             "weapons": {
-                "WS0006": "guardian",
-                "WS0021": "heavyburst",
-                "WS0027": "pdburst"
+                "WS0012": "lrpdlaser",
+                "WS0023": "lrpdlaser",
+                "WS0025": "lrpdlaser",
+                "WS0027": "lrpdlaser"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0015": "dualflak",
-                "WS0019": "dualflak"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0012": "vulcan",
-                "WS0023": "vulcan",
-                "WS0025": "vulcan"
+                "WS0015": "heavyburst",
+                "WS0021": "heavyburst"
             }
         }
     ],
     "wings": [
         "xdp_derelictfighter",
         "xdp_derelictfighter",
-        "xdp_derelictbomber"
+        "xdp_derelictfighter"
     ]
 }

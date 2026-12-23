@@ -1,19 +1,18 @@
 {
     "displayName": "Port",
     "fluxCapacitors": 9,
-    "fluxVents": 34,
+    "fluxVents": 10,
     "goalVariant": true,
     "hullId": "xdp_trinarch_left",
     "hullMods": [
         "armoredweapons",
-        "pointdefenseai",
-        "reinforcedhull",
-        "fluxbreakers",
-        "heavyarmor",
         "autorepair",
-        "turretgyros",
+        "pointdefenseai",
+        "fluxbreakers",
+        "reinforcedhull",
+        "heavyarmor",
         "blast_doors",
-        "auxiliarythrusters"
+        "ecm"
     ],
     "permaMods": [],
     "sMods": [],
@@ -22,38 +21,38 @@
         {
             "autofire": true,
             "mode": "LINKED",
-            "weapons": {"WS0004": "hveldriver"}
+            "weapons": {
+                "WS0004": "gravitonbeam",
+                "WS0008": "gravitonbeam"
+            }
         },
         {
-            "autofire": false,
-            "mode": "ALTERNATING",
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS0003": "guardian"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
             "weapons": {
-                "WS0003": "guardian",
-                "WS0009": "pdburst",
+                "WS0001": "lrpdlaser",
+                "WS0002": "lrpdlaser",
+                "WS0009": "lrpdlaser",
+                "WS0011": "lrpdlaser"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0007": "heavyburst",
                 "WS0013": "heavyburst"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0007": "dualflak",
-                "WS0008": "dualflak"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0001": "vulcan",
-                "WS0002": "vulcan",
-                "WS0011": "vulcan"
             }
         }
     ],
     "wings": [
-        "xdp_superderelictfighter",
-        "xdp_superderelictfighter",
-        "xdp_superderelictfighter"
+        "xdp_derelictfighter",
+        "xdp_derelictfighter",
+        "xdp_derelictfighter"
     ]
 }

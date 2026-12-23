@@ -1,83 +1,59 @@
 {
-  "variantId": "xdp_trinarch_standard",
-  "hullId": "xdp_trinarch",
-  "displayName": "Hubship",
-  "goalVariant": true,
-  "fluxCapacitors": 30,
-  "fluxVents": 43,
-  "quality": 1,
-  "permaMods": [],
-  "hullMods": [
-    "armoredweapons",
-    "hardenedshieldemitter"
-  ],
-  "weaponGroups": [
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0001": "mjolnir",
-        "WS0002": "mjolnir"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "ALTERNATING",
-      "weapons": {
-        "WS0012": "typhoon",
-        "WS0013": "typhoon"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0005": "ionpulser",
-        "WS0006": "ionpulser"
-      }
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0011": "xdp_angurvadal",
-        "WS0014": "xdp_angurvadal",
-        "WS0015": "xdp_angurvadal"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    }
-  ],
-  "modules": [
-    {
-      "LEFTWING": "xdp_trinarch_left_standard"
-    },
-    {
-      "RIGHTWING": "xdp_trinarch_right_standard"
-    }
-  ],
-  "wings": [
-    "xdp_derelictbomber",
-    "xdp_derelictfighter",
-    "xdp_derelictfighter",
-    "xdp_gun_platform",
-    "xdp_gun_platform2",
-    "xdp_gun_platform3",
-    "xdp_cardinal",
-    "xdp_cardinal",
-    "xdp_cardinal"
-  ]
+    "displayName": "Hubship",
+    "fluxCapacitors": 39,
+    "fluxVents": 50,
+    "goalVariant": true,
+    "hullId": "xdp_trinarch",
+    "hullMods": [
+        "armoredweapons",
+        "hardenedshieldemitter",
+        "stabilizedshieldemitter",
+        "autorepair"
+    ],
+    "modules": [
+        {"LEFTWING": "xdp_trinarch_left_standard"},
+        {"RIGHTWING": "xdp_trinarch_right_standard"}
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "xdp_trinarch_standard",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS0005": "ionpulser",
+                "WS0006": "ionpulser"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0012": "typhoon",
+                "WS0013": "typhoon"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "xdp_angurvadal",
+                "WS0002": "xdp_angurvadal"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS0011": "xdp_angurvadal"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0014": "xdp_heavypulse",
+                "WS0015": "xdp_heavypulse"
+            }
+        }
+    ]
 }
