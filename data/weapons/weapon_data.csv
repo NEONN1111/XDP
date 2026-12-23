@@ -38,10 +38,10 @@ Voltaic Caster,xdp_sevenballgun,1,,3000,1200,,100,500,,20,,,,,ENERGY,500,,0.98,5
 #SYMBIANT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Mjolnir Arm (R),xdp_symbiant_right_arm,3,,15000,750,,300,,0,30,30,,,,ENERGY,180,,0.1,0.3,,,5,15,1,5,,2000,,,,,,"SYSTEM, DO_NOT_CONSERVE","energy19, no_drop, no_drop_salvage, restricted",,,,General,,,,,,,%s: Requires the use of the ship-system to regenerate its charges.,Dedicated Charging Bus,,
 Mjolnir Arm (L),xdp_symbiant_left_arm,3,,15000,750,,300,,0,30,30,,,,ENERGY,180,,0.1,0.3,,,5,15,1,5,,2000,,,,,,"SYSTEM, DO_NOT_CONSERVE",energy19,,,,General,,,,,,,%s: Requires the use of the ship-system to regenerate its charges.,Dedicated Charging Bus,,
-Domain's Gaze,xdp_symbiant_head,,,600,800,50,,,20,50,99,,,,ENERGY,,35,,,1,0.1,,,,,1000000,,,,,"PD,SYSTEM,ANTI_FTR,IGNORES_FLARES",,SYSTEM,"no_drop, no_drop_salvage, restricted",,,,,,,,,,,,,,
+Domain's Gaze,xdp_symbiant_head,,,600,800,50,,,20,50,99,,,,ENERGY,,35,,,1,0.1,,,,,1000000,,,,,,,"PD,SYSTEM,ANTI_FTR,IGNORES_FLARES","no_drop, no_drop_salvage, restricted",,,,,,,,,,,,,,
 Bazooka (R),xdp_symbiant_launcher_right,0,,1000,1200,,1500,,30,20,6,,,,HIGH_EXPLOSIVE,0,,0,12,3,0.25,10,10,0,0,,500,40,4,350,,,SYSTEM,"strike10, rocket5, no_drop, no_drop_salvage, restricted",,,,Torpedo,Fast,None,,,,,,,TRUE,13.75
 Bazooka (L),xdp_symbiant_launcher_left,0,,1000,1200,,1500,,30,20,6,,,,HIGH_EXPLOSIVE,0,,0,12,3,0.25,10,10,0,0,,500,40,4,350,,,SYSTEM,"strike10, rocket5, no_drop, no_drop_salvage, restricted",,,,Torpedo,Fast,None,,,,,,,TRUE,13.75
-Legs,xdp_symbiant_legs,,,,600,1,,,,,,,,,,,,,10,,,,,,,,,,,,SYSTEM,,,,,,,,,,,,,,,999,,
+Legs,xdp_symbiant_legs,,,,600,1,,,,,,,,,,,,,10,,,,,,,,,,,,,,SYSTEM,,,,,,,,,,,,,999,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 #TRINARCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Intus Autofab,xdp_luminancebay,6,,1200000,4000,,200,,500,10,120,3,0.0625,1,ENERGY,,,0,3,,,,,,,,500,500,10,3000,,,"DO_NOT_AIM, DO_NOT_CONSERVE, SYSTEM","restricted, damage_special",,,,Autofab,,,,,Each activation deploys an Intus-class frigate.,Intus-class,,,TRUE,
@@ -61,4 +61,4 @@ Luminance Deco,xdp_luminance_deco,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,,,,,,,,,
 #REPLEVIN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Salvage Beam,xdp_replevin_builtin,1,,4500,900,500,,,0,20,20,,,,HIGH_EXPLOSIVE,,300,0.1,0.1,,,,,,,2400,,,,,,,SYSTEM,"beam20, LR, no_drop, no_drop_salvage, restricted",,Explorarium,,Anti Armor,,,,,,,,,,24
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-XDP vector Controller,xdp_vectorEngineController,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,SYSTEM,"no_drop, no_drop_salvage",,,,,,,,,,,,,,
+XDP vector Controller,xdp_vectorEngineController,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SYSTEM,"no_drop, no_drop_salvage",,,,,,,,,,,,,,
