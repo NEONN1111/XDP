@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_derelictpursuit_assault",
   "hullId": "xdp_derelictpursuit",
-  "displayName": "Assault",
+  "displayName": "Interdictor",
   "goalVariant": true,
   "fluxCapacitors": 4,
   "fluxVents": 15,

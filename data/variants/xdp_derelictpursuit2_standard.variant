@@ -1,7 +1,7 @@
 {
   "variantId": "xdp_derelictpursuit2_standard",
   "hullId": "xdp_derelictpursuit2",
-  "displayName": "Standard",
+  "displayName": "Pursuit",
   "goalVariant": true,
   "fluxCapacitors": 4,
   "fluxVents": 7,
