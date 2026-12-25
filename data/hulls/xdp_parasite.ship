@@ -15,8 +15,8 @@
     "automated",
     "xdp_shield",
     "xdp_shield_arcing",
-	"xdp_superderelict",
-	"xdp_rage_mod"
+    "xdp_superderelict",
+    "xdp_rage_mod"
   ],
   "weaponSlots": [
     {
@@ -58,7 +58,7 @@
   ],
   "engineSlots": [
     {
-      "location": [-27.5, 18],
+      "location": [-27, 17.5],
       "length": 30,
       "width": 10,
       "angle": 180,
@@ -66,7 +66,7 @@
       "style": "SMOKY_RED_XVP"
     },
     {
-      "location": [-27.5, -18],
+      "location": [-27, -17.5],
       "length": 30,
       "width": 10,
       "angle": -180,
@@ -74,7 +74,7 @@
       "style": "SMOKY_RED_XVP"
     },
     {
-      "location": [-27.5, 18],
+      "location": [-27, 17.5],
       "length": 15,
       "width": 10,
       "angle": 180,
@@ -82,7 +82,7 @@
       "style": "SHIP_ORANGE_XVP"
     },
     {
-      "location": [-27.5, -18],
+      "location": [-27, -17.5],
       "length": 15,
       "width": 10,
       "angle": 180,

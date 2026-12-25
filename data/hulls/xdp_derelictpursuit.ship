@@ -113,7 +113,7 @@
   ],
   "engineSlots": [
     {
-      "location": [-93, 64.5],
+      "location": [-85.5, 64.5],
       "length": 90,
       "width": 16,
       "angle": 180,
@@ -121,7 +121,7 @@
       "style": "LOW_TECH"
     },
     {
-      "location": [-93, -64.5],
+      "location": [-85.5, -65.5],
       "length": 90,
       "width": 16,
       "angle": -180,

@@ -34,6 +34,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		system.getLocation().set(location);
 		system.initNonStarCenter();
 		system.generateAnchorIfNeeded();
+
 	    system.addTag(Tags.THEME_DERELICT);
 		system.addTag(Tags.THEME_HIDDEN);
 		system.addTag(Tags.THEME_UNSAFE);
@@ -271,18 +272,19 @@ public class XDP_gate implements SectorGeneratorPlugin {
 				));
 
 		//Jump points
-		JumpPointAPI jumpPointAlpha = Global.getFactory().createJumpPoint("vigil_jump_point_alpha", "Vigil, Inner Jump-Point");
+		JumpPointAPI jumpPointAlpha = Global.getFactory().createJumpPoint("vigil_jump_point_alpha", "Inner Jump-point");
 		OrbitAPI orbitVigil = Global.getFactory().createCircularOrbit(gate, 4000, 4300, 300);
 		jumpPointAlpha.setOrbit(orbitVigil);
 		jumpPointAlpha.setStandardWormholeToHyperspaceVisual();
 		system.addEntity(jumpPointAlpha);
 
-		JumpPointAPI jumpPointBeta = Global.getFactory().createJumpPoint("vigil_jump_point_beta", "Vigil, Jump-Point");
+		JumpPointAPI jumpPointBeta = Global.getFactory().createJumpPoint("vigil_jump_point_beta", "Fringe Jump-point");
 		OrbitAPI orbitVigil2 = Global.getFactory().createCircularOrbit(gate, 4000, 12000, 300);
 		jumpPointBeta.setOrbit(orbitVigil2);
 		jumpPointBeta.setStandardWormholeToHyperspaceVisual();
 		system.addEntity(jumpPointBeta);
-		system.autogenerateHyperspaceJumpPoints(true, true);
+
+		system.autogenerateHyperspaceJumpPoints(true, false);
 
 		//
 		// BEGIN FORGESHIP

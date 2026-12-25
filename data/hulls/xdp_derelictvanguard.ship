@@ -91,7 +91,7 @@
   ],
   "engineSlots": [
     {
-      "location": [-44.5, 18],
+      "location": [-44, 18],
       "length": 48,
       "width": 12,
       "angle": 180,
@@ -99,7 +99,7 @@
       "style": "LOW_TECH"
     },
     {
-      "location": [-44.5, 6.5],
+      "location": [-44, 7],
       "length": 64,
       "width": 16,
       "angle": 180,
@@ -107,7 +107,7 @@
       "style": "LOW_TECH"
     },
     {
-      "location": [-44.5, -7],
+      "location": [-44, -7],
       "length": 64,
       "width": 16,
       "angle": 180,
@@ -115,7 +115,7 @@
       "style": "LOW_TECH"
     },
     {
-      "location": [-44.5, -17.5],
+      "location": [-44, -18],
       "length": 48,
       "width": 12,
       "angle": 180,
@@ -123,7 +123,7 @@
       "style": "LOW_TECH"
     },
     {
-      "location": [-37.5, 36.5],
+      "location": [-37, 36.5],
       "length": 37,
       "width": 9,
       "angle": 180,
@@ -131,7 +131,7 @@
       "style": "LOW_TECH"
     },
     {
-      "location": [-37.5, -37.5],
+      "location": [-37, -37.5],
       "length": 37,
       "width": 9,
       "angle": -180,
@@ -139,7 +139,7 @@
       "style": "LOW_TECH"
     },
     {
-      "location": [-37.5, 30.5],
+      "location": [-37, 30.5],
       "length": 29,
       "width": 7,
       "angle": 180,
@@ -147,7 +147,7 @@
       "style": "LOW_TECH"
     },
     {
-      "location": [-37.5, -31.5],
+      "location": [-37, -31.5],
       "length": 29,
       "width": 7,
       "angle": -180,
