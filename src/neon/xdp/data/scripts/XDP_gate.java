@@ -61,7 +61,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		system.addRingBand(gate, "misc", "rings_asteroids0", 256f, 1, Color.white, 256f, 8900, 200f, null, null);
 		system.addRingBand(gate, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 9000, 200f, null, null);
 
-        PlanetAPI fueldepot = system.addPlanet("xdp_fueldepot", gate, "DESIGNATION FFL-217-PS-RN", "gas_giant", 50, 300, 6000, 400);
+        PlanetAPI fueldepot = system.addPlanet("xdp_fueldepot", gate, "DESIGNATION FFL-217-PS-RN", "gas_giant", 70, 300, 6000, 400);
 		fueldepot.setCustomDescriptionId("xdp_fueldepot");
 		fueldepot.getMarket().addCondition(Conditions.HIGH_GRAVITY);
 		fueldepot.getMarket().addCondition(Conditions.VOLATILES_PLENTIFUL);
@@ -132,7 +132,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 
 
 		SectorEntityToken anchor = system.getHyperspaceAnchor();
-		CustomCampaignEntityAPI beacon = Global.getSector().getHyperspace().addCustomEntity("warning_beacon_xdp_", "Warning Beacon", "warning_beacon", Factions.DERELICT);
+		CustomCampaignEntityAPI beacon = Global.getSector().getHyperspace().addCustomEntity("warning_beacon_xdp", "Warning Beacon", "warning_beacon", Factions.DERELICT);
 		beacon.setCircularOrbitPointingDown(anchor, 100, 300, 65f);
 		Color glowColor = new Color(250,55,0,255);
 		Color pingColor = new Color(250,55,0,255);
@@ -169,7 +169,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		SectorEntityToken VigilBuoy = system.addCustomEntity(null, "Nav Buoy", "nav_buoy", "derelict"); // Makeshift nav buoy at L5 of Orguk
 		VigilBuoy.setCircularOrbit(gate, 310, 7000, 280);
 
-		PlanetAPI manufacturingcenter = system.addPlanet("xdp_manufacturingcenter", gate, "DESIGNATION MNG-5540-PS-RN", "barren_castiron", 50, 80, 3800, 90);
+		PlanetAPI manufacturingcenter = system.addPlanet("xdp_manufacturingcenter", gate, "DESIGNATION MNG-5540-PS-RN", "barren_castiron", 150, 80, 3800, 200);
 		manufacturingcenter.setCustomDescriptionId("xdp_manufacturingcenter");
 		manufacturingcenter.getMarket().addCondition(Conditions.NO_ATMOSPHERE);
 		manufacturingcenter.getMarket().addCondition(Conditions.LOW_GRAVITY);
@@ -188,7 +188,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 //				));
 
 
-		PlanetAPI habplanet = system.addPlanet("xdp_habplanet", gate, "DESIGNATION HBT-1030789-PS-RN", "terran-eccentric", 50, 75, 5900, 90);
+		PlanetAPI habplanet = system.addPlanet("xdp_habplanet", gate, "DESIGNATION HBT-1030789-PS-RN", "terran-eccentric", 300, 75, 5900, 275);
 		habplanet.setCustomDescriptionId("xdp_habplanet");
 		habplanet.getMarket().addCondition(Conditions.HABITABLE);
 		habplanet.getMarket().addCondition(Conditions.RUINS_VAST);
@@ -206,7 +206,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 //				));
 
 
-		PlanetAPI fringeworld = system.addPlanet("xdp_fringeworld", gate, "DESIGNATION HBT-1030799-PS-RN-FL", "cryovolcanic", 50, 50, 12000, 450);
+		PlanetAPI fringeworld = system.addPlanet("xdp_fringeworld", gate, "DESIGNATION HBT-1030799-PS-RN-FL", "cryovolcanic", 340, 50, 12000, 450);
 		fringeworld.setCustomDescriptionId("xdp_fringeworld");
 		fringeworld.getMarket().addCondition(Conditions.EXTREME_WEATHER);
 		fringeworld.getMarket().addCondition(Conditions.VERY_COLD);
@@ -273,13 +273,13 @@ public class XDP_gate implements SectorGeneratorPlugin {
 
 		//Jump points
 		JumpPointAPI jumpPointAlpha = Global.getFactory().createJumpPoint("vigil_jump_point_alpha", "Inner Jump-point");
-		OrbitAPI orbitVigil = Global.getFactory().createCircularOrbit(gate, 4000, 4300, 300);
+		OrbitAPI orbitVigil = Global.getFactory().createCircularOrbit(gate, 4000, 4300, 250);
 		jumpPointAlpha.setOrbit(orbitVigil);
 		jumpPointAlpha.setStandardWormholeToHyperspaceVisual();
 		system.addEntity(jumpPointAlpha);
 
 		JumpPointAPI jumpPointBeta = Global.getFactory().createJumpPoint("vigil_jump_point_beta", "Fringe Jump-point");
-		OrbitAPI orbitVigil2 = Global.getFactory().createCircularOrbit(gate, 4000, 12000, 300);
+		OrbitAPI orbitVigil2 = Global.getFactory().createCircularOrbit(gate, 4000, 12000, 400);
 		jumpPointBeta.setOrbit(orbitVigil2);
 		jumpPointBeta.setStandardWormholeToHyperspaceVisual();
 		system.addEntity(jumpPointBeta);

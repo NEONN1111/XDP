@@ -49,7 +49,6 @@ public class CustomFleetsXDP_Templar {
 
 		// add a ship and a fighter
 		// this goes way above the vanilla max number of ships in a fleet which causes issues with post-battle recovery, if you care about that
-		addMembersFromVariant(fleet, "xdp_derelict_messenger_standard", 2);
 		addMembersFromVariant(fleet, "xdp_derelominator_standard", 2);
 		addMembersFromVariant(fleet, "xdp_recluse_standard", 3);
 		addMembersFromVariant(fleet, "xdp_superderelict_standard", 1);
@@ -57,18 +56,19 @@ public class CustomFleetsXDP_Templar {
 		addMembersFromVariant(fleet, "xdp_luminance_standard", 3);
 		addMembersFromVariant(fleet, "xdp_gleam_standard", 3);
 		addMembersFromVariant(fleet, "xdp_parasite_standard", 3);
-		addMembersFromVariant(fleet, "rampart_Standard", 3);
+		addMembersFromVariant(fleet, "xdp_derelict_messenger_standard", 2);
+		addMembersFromVariant(fleet, "xdp_siegecarrier_standard", 2);
 		addMembersFromVariant(fleet, "xdp_derelictpursuit_standard", 2);
+		addMembersFromVariant(fleet, "rampart_Standard", 3);
 		addMembersFromVariant(fleet,"xdp_rampartcarrier_standard", 2);
-		addMembersFromVariant(fleet, "xdp_siegecarrier_standard", 1);
-		addMembersFromVariant(fleet, "warden_Defense",2);
-		addMembersFromVariant(fleet, "picket_Assault", 2);
-		addMembersFromVariant(fleet,"defender_PD", 6);
+		addMembersFromVariant(fleet, "xdp_silo_standard", 4);
 		addMembersFromVariant(fleet,"berserker_Assault", 4);
 		addMembersFromVariant(fleet,"bastillon_Standard", 5);
 		addMembersFromVariant(fleet,"xdp_carrierplatform_standard", 4);
+		addMembersFromVariant(fleet, "warden_Defense",2);
+		addMembersFromVariant(fleet,"defender_PD", 6);
+		addMembersFromVariant(fleet, "picket_Assault", 2);
 		addMembersFromVariant(fleet, "xdp_cargoplatform_standard", 3);
-		addMembersFromVariant(fleet, "xdp_silo_standard", 4);
 		Random random = Misc.random;
 		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_INTERACTION_DIALOG_CONFIG_OVERRIDE_GEN, new RemnantSeededFleetManager.RemnantFleetInteractionConfigGen());
 		// sets it so that fleet uses remnant FIDConfig, mainly so they don't try to run
@@ -105,7 +105,7 @@ public class CustomFleetsXDP_Templar {
 			location.addEntity(fleet);
 			if (planet != null){
 				fleet.setLocation(planet.getLocation().x, planet.getLocation().y - 500);
-				fleet.getAI().addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, planet, 1000000f, "Waiting", null);
+				fleet.getAI().addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, planet, 1000000f, "waiting", null);
 			}
 
 

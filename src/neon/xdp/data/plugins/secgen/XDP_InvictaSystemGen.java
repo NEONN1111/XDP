@@ -26,9 +26,9 @@ public class XDP_InvictaSystemGen implements SectorGeneratorPlugin {
         system.addTag(Tags.THEME_HIDDEN);
         system.addTag(Tags.THEME_SPECIAL);
         system.addTag(Tags.SYSTEM_ABYSSAL);
-        system.addTag(Tags.THEME_DERELICT);
-        system.addTag(Tags.THEME_DERELICT_MOTHERSHIP);
-        system.addTag(Tags.THEME_DERELICT_CRYOSLEEPER);
+        //system.addTag(Tags.THEME_DERELICT);
+        //system.addTag(Tags.THEME_DERELICT_MOTHERSHIP);
+        //system.addTag(Tags.THEME_DERELICT_CRYOSLEEPER);
         system.addTag(Tags.NOT_RANDOM_MISSION_TARGET);
         system.addTag(Tags.DO_NOT_RESPAWN_PLAYER_IN);
         system.setLightColor(new Color(230, 207,190));
@@ -47,16 +47,14 @@ public class XDP_InvictaSystemGen implements SectorGeneratorPlugin {
 //        SectorEntityToken systemCenter = system.initNonStarCenter();
         system.generateAnchorIfNeeded();
 
-
-
-        PlanetAPI test2 = system.addPlanet("test_planet2", systemCenter, "test2", "ice_giant", 50, 300, 6000, 390);
+        PlanetAPI test2 = system.addPlanet("test_planet2", systemCenter, "Mausoleum", "ice_giant", 50, 300, 6000, 390);
 //        hades.setCustomDescriptionId("tll_hades");
         test2.getMarket().addCondition(Conditions.VOLATILES_TRACE);
         test2.getMarket().addCondition(Conditions.EXTREME_WEATHER);
         test2.getMarket().addCondition(Conditions.HIGH_GRAVITY);
         test2.getMemoryWithoutUpdate().set("$test_planet2", true);
 
-        PlanetAPI test = system.addPlanet(INVICTA_PLANET_ID, test2, "test", "tundra", 50, 50, 500, 273);
+        PlanetAPI test = system.addPlanet(INVICTA_PLANET_ID, test2, "Funerary", "tundra", 50, 50, 500, 90);
 //        hades.setCustomDescriptionId("tll_hades");
         test.getMarket().addCondition(Conditions.VERY_COLD);
         test.getMarket().addCondition(Conditions.HIGH_GRAVITY);
@@ -64,8 +62,14 @@ public class XDP_InvictaSystemGen implements SectorGeneratorPlugin {
         test.getMarket().addCondition(Conditions.MILD_CLIMATE);
         test.getMemoryWithoutUpdate().set("$test_planet", true);
 
+        JumpPointAPI fringejump = Global.getFactory().createJumpPoint("vigil_jump_point_alpha", "Fringe Jump-point");
+        OrbitAPI orbitVigil = Global.getFactory().createCircularOrbit(systemCenter, 180, 8400, 400);
+        fringejump.setOrbit(orbitVigil);
+        fringejump.setStandardWormholeToHyperspaceVisual();
+        system.addEntity(fringejump);
 
-        system.autogenerateHyperspaceJumpPoints(false,false,false);
+
+        system.autogenerateHyperspaceJumpPoints(true,false,false);
         setAbyssalDetectedRanges(system);
     }
 

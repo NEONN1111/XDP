@@ -35,14 +35,14 @@ public class CustomFleetsXDP_Gate {
 
 		// add a ship and a fighter
 		// this goes way above the vanilla max number of ships in a fleet which causes issues with post-battle recovery, if you care about that
+		addMembersFromVariant(fleet, "xdp_hermod_standard", 1);
 		addMembersFromVariant(fleet, "xdp_superderelict_standard", 2);
 		addMembersFromVariant(fleet, "xdp_recluse_standard", 2);
-		addMembersFromVariant(fleet, "xdp_hermod_standard", 1);
-		addMembersFromVariant(fleet, "xdp_gleam_standard", 3);
 		addMembersFromVariant(fleet, "xdp_luminance_standard", 1);
+		addMembersFromVariant(fleet, "xdp_gleam_standard", 3);
+		addMembersFromVariant(fleet, "xdp_parasite_standard", 3);
 		addMembersFromVariant(fleet, "xdp_siegecarrier_standard", 1);
 		addMembersFromVariant(fleet, "xdp_rampartcarrier_standard", 1);
-		addMembersFromVariant(fleet, "xdp_parasite_standard", 3);
 		addMembersFromVariant(fleet, "xdp_carrierplatform_standard", 2);
 		Random random = Misc.random;
 		fleet.getMemoryWithoutUpdate().set("$xdp_nemetorFleet", true);
@@ -60,7 +60,7 @@ public class CustomFleetsXDP_Gate {
 			DefaultFleetInflaterParams dfip = (DefaultFleetInflaterParams)dfi.getParams();
 			dfip.allWeapons = true;
 			dfip.averageSMods = 2;
-			dfip.quality = 1f;
+			dfip.quality = 3f;
 			DModManager.assumeAllShipsAreAutomated = true;
 		}
 		initRemnantFleetProperties(random, fleet, false); // makes fleet lose certain abilities like e-burn, behave more like remnant fleets
@@ -84,7 +84,7 @@ public class CustomFleetsXDP_Gate {
 			location.addEntity(fleet);
 			if (planet != null){
 				fleet.setLocation(planet.getLocation().x, planet.getLocation().y - 500);
-				fleet.getAI().addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, planet, 1000000f, "Standing Vigil.", null);
+				fleet.getAI().addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, planet, 1000000f, "standing vigil", null);
 			}
 
 
