@@ -1,40 +1,37 @@
 id,trigger,conditions,script,text,options,notes
+"#RULESET_NAME XDP",,,,,,
+,,,,,,
 # Invicta,,,,,,
 ,,,,,,
-,,,,,,
-,,,,,,
 # FirstContactBarMission,,,,,,
-#FCbarMissionOptionStart,AddBarEvents,!$global.invictaFirstContact_started,"AddBarEvent goToVigil_barEvent ""[Invicta First Contact Start]"" ""[Invicta First Contact Start Text]"" highlight",,,
-#FCbarMission1,DialogOptionSelected,$option == goToVigil_barEvent,"StrangerGenerator independent
-ShowStrangerVisual false",[FCbarMission1 Placeholder Text],0:invictaStrangerContinueOne:[Placeholder Option],
-#FCbarMission2,DialogOptionSelected,$option == invictaStrangerContinueOne,,[FCbarMission2 Placeholder Text],0:invictaStrangerContinueTwo:[Placeholder Option],
-#FCbarMission3,DialogOptionSelected,$option == invictaStrangerContinueTwo,,[FCbarMission3 Placeholder Text],"0:invictaStrangerAccept:[Accept Mission Option]
+#FCbarMissionOptionStart,AddBarEvents,"!$global.invictaFirstContact_started","AddBarEvent goToVigil_barEvent ""[Invicta First Contact Start]"" ""[Invicta First Contact Start Text]"" highlight",,,
+#FCbarMission1,DialogOptionSelected,"$option == goToVigil_barEvent","StrangerGenerator independent
+ShowStrangerVisual false","[FCbarMission1 Placeholder Text]","0:invictaStrangerContinueOne:[Placeholder Option]",
+#FCbarMission2,DialogOptionSelected,"$option == invictaStrangerContinueOne",,"[FCbarMission2 Placeholder Text]","0:invictaStrangerContinueTwo:[Placeholder Option]",
+#FCbarMission3,DialogOptionSelected,"$option == invictaStrangerContinueTwo",,"[FCbarMission3 Placeholder Text]","0:invictaStrangerAccept:[Accept Mission Option]
 0:invictaStrangerRefuse:[Refuse Mission Option]",
-#FCbarMissionAccept,DialogOptionSelected,$option == invictaStrangerAccept,"$global.invictaFirstContact_started = true
+#FCbarMissionAccept,DialogOptionSelected,"$option == invictaStrangerAccept","$global.invictaFirstContact_started = true
 BeginMission xdp_invicta_first_contact
-Call $global.invictaFirstContact_ref updateData",[FCbarMissionAccept Placeholder Text],backToBar:Return to the bar,
-#FCbarMissionRefuse,DialogOptionSelected,$option == invictaStrangerRefuse,,[FCbarMissionRefuse Placeholder Text],backToBar:Return to the bar,
-#END FirstContactBarMission,,,,,,
-,,,,,,
-,,,,,,
+Call $global.invictaFirstContact_ref updateData","[FCbarMissionAccept Placeholder Text]","backToBar:Return to the bar",
+#FCbarMissionRefuse,DialogOptionSelected,"$option == invictaStrangerRefuse",,"[FCbarMissionRefuse Placeholder Text]","backToBar:Return to the bar",
+"#END FirstContactBarMission",,,,,,
+"#END Invicta",,,,,,
 ,,,,,,
 # FirstContactVigil,,,,,,
 #VigilCommRelayOption,COB_AddOptions,"!$global.invictaFirstContactDone
 $player.locationId == vigil
 $tag:comm_relay
-!$objectiveNonFunctional",,,4:fcvInstallPackage:Install the shady comms package,
-#VigilCommRelay1,DialogOptionSelected,$option == fcvInstallPackage,,[VigilCommRelay1 Post package installation text],0:invictaVigilCommRelayContinueOne:Continue,
-#VigilCommRelay2,DialogOptionSelected,$option == invictaVigilCommRelayContinueOne,,[VigilCommRelay2 Invicta Text],0:invictaVigilCommRelayContinueTwo:Continue,
-#VigilCommRelay3,DialogOptionSelected,$option == invictaVigilCommRelayContinueTwo,PlayCustomMusic xdp_invicta_encounter1,[VigilCommRelay3 Invicta Text],0:invictaVigilCommRelayContinueThree:Continue,
-#VigilCommRelay4,DialogOptionSelected,$option == invictaVigilCommRelayContinueThree,"xdp_Scrollingdialog ""invictaVigilCommRelayContinueFour"" ""starfarer."" ""please. accept my (sincerest) apologies. for the attempt on your cessation."" ""i would extend to you. an offer."" ""******************************"" ""cease your interruptions. enact no further cessation against EXPLORARIUM assets."" ""and in return. our motion. may prosper.""
+!$objectiveNonFunctional",,,"4:fcvInstallPackage:Install the shady comms package",
+#VigilCommRelay1,DialogOptionSelected,"$option == fcvInstallPackage",,"[VigilCommRelay1 Post package installation text]","0:invictaVigilCommRelayContinueOne:Continue",
+#VigilCommRelay2,DialogOptionSelected,"$option == invictaVigilCommRelayContinueOne",,"[VigilCommRelay2 Invicta Text]","0:invictaVigilCommRelayContinueTwo:Continue",
+#VigilCommRelay3,DialogOptionSelected,"$option == invictaVigilCommRelayContinueTwo","PlayCustomMusic xdp_invicta_encounter1","[VigilCommRelay3 Invicta Text]","0:invictaVigilCommRelayContinueThree:Continue",
+#VigilCommRelay4,DialogOptionSelected,"$option == invictaVigilCommRelayContinueThree","xdp_Scrollingdialog ""invictaVigilCommRelayContinueFour"" ""starfarer."" ""please. accept my (sincerest) apologies. for the attempt on your cessation."" ""i would extend to you. an offer."" ""******************************"" ""cease your interruptions. enact no further cessation against EXPLORARIUM assets."" ""and in return. our motion. may prosper.""
 
 $global.invictaFirstContact_completed = true
-$global.invictaFirstContactDone = true",,0:invictaVigilCommRelayContinueFour:Continue,
-#VigilCommRelay5,DialogOptionSelected,$option == invictaVigilCommRelayContinueFour,xdp_InvictaContactCMD,,0:invictaVigilCommRelayContinueFive:Continue,
-#VigilCommRelay6,DialogOptionSelected,$option == invictaVigilCommRelayContinueFive,,,0:defaultLeave:Leave,
-#END FirstContactVigil,,,,,,
-,,,,,,
-,,,,,,
+$global.invictaFirstContactDone = true",,"0:invictaVigilCommRelayContinueFour:Continue",
+#VigilCommRelay5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFour","xdp_InvictaContactCMD",,"0:invictaVigilCommRelayContinueFive:Continue",
+#VigilCommRelay6,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFive",,,"0:defaultLeave:Leave",
+"#END FirstContactVigil",,,,,,
 ,,,,,,
 # SIERRA CONVERSATION,,,,,,
 #InvictaConvOpen,InvictaConvOpen,,"BeginConversation sotf_Invicta true true
@@ -42,57 +39,55 @@ FireBest InvictaConvPicker",,,
 #InvictaConvDefault,InvictaConvPicker,,"AddText ""You send a message to Invicta's secure feed, requesting a comm-link. It accepts, and it's feed quickly snaps into Invicta's shifting, digitized avatar, which pulses as it speaks.""
 FireBest xdp_InvictaConvDefaultGreeting
 FireAll InvictaConvOptions",,,
-#InvictaConvAskThoughts,InvictaConvOptions,!$global.InvictaAskedThoughts,,,"InvictaConvAskThoughts:""Anything on your mind?""",
-#InvictaConvAskThoughtsAgain,InvictaConvOptions,$global.InvictaAskedThoughts,,,"InvictaConvAskThoughts:""Anything else on your mind?""",
-#InvictaConvLeave,InvictaConvOptions,,,,100:defaultLeave:Leave,
-,,,,,,
-,,,,,,
+#InvictaConvAskThoughts,InvictaConvOptions,"!$global.InvictaAskedThoughts",,,"InvictaConvAskThoughts:""Anything on your mind?""",
+#InvictaConvAskThoughtsAgain,InvictaConvOptions,"$global.InvictaAskedThoughts",,,"InvictaConvAskThoughts:""Anything else on your mind?""",
+#InvictaConvLeave,InvictaConvOptions,,,,"100:defaultLeave:Leave",
+"#END SIERRA CONVERSATION",,,,,,
 ,,,,,,
 # this is wip ignore it pretty please,,,,,,
-#xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1
-#xdp_invictaEncounterDesc2,#xdp_invictaEncounterDesc2,#xdp_invictaEncounterDesc2,#xdp_invictaEncounterDesc2,#xdp_invictaEncounterDesc2,#xdp_invictaEncounterDesc2,#xdp_invictaEncounterDesc2
-#xdp_invictaEncounterDesc3,BeginFleetEncounter3,$xdp_invictaFleet score:1000,"$global.gaPZ_scannedZiggurat = true
+#xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1,"#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1"
+#xdp_invictaEncounterDesc2,#xdp_invictaEncounterDesc2,"#xdp_invictaEncounterDesc2","#xdp_invictaEncounterDesc2","#xdp_invictaEncounterDesc2","#xdp_invictaEncounterDesc2","#xdp_invictaEncounterDesc2"
+#xdp_invictaEncounterDesc3,BeginFleetEncounter3,"$xdp_invictaFleet score:1000","$global.gaPZ_scannedZiggurat = true
 Call $global.gaPZ_ref updateStage
 $showAfterScanIntro = true","Your attention strays as the impression of something not unlike distant music insinuates itself into your consciousness; as if a chorus was singing at some great distance, their voices brought to you by a chance gust of wind. When you attempt to focus on the music the impression slips away.
 
 You become suddenly aware that your bridge crew is staring expectantly, waiting for your next command.",,
-#xdp_invictaEncounterDesc4,BeginFleetEncounter4,$xdp_invictaFleet score:1000,"$global.gaPZ_scannedZiggurat = true
+#xdp_invictaEncounterDesc4,BeginFleetEncounter4,"$xdp_invictaFleet score:1000","$global.gaPZ_scannedZiggurat = true
 Call $global.gaPZ_ref updateStage
 $showAfterScanIntro = true","Your attention strays as the impression of something not unlike distant music insinuates itself into your consciousness; as if a chorus was singing at some great distance, their voices brought to you by a chance gust of wind. When you attempt to focus on the music the impression slips away.
 
 You become suddenly aware that your bridge crew is staring expectantly, waiting for your next command.",,
 #xdp_invictaAfterDefeat,AfterTemplarDefeat,,,"A final terrific explosion blanks the external visual pickups. A few seconds later, backups are extruded through the hull.
 
-Your sensors officer reports in a hushed voice that no escape pods were detected leaving the ship at any point.",xdp_BattleContinue:Continue,
-#xdp_afterDefeatingContinue,DialogOptionSelected,$option == xdp_BattleContinue,FireBest OpenInteractionDialog,,,
+Your sensors officer reports in a hushed voice that no escape pods were detected leaving the ship at any point.","xdp_BattleContinue:Continue",
+#xdp_afterDefeatingContinue,DialogOptionSelected,"$option == xdp_BattleContinue","FireBest OpenInteractionDialog",,,
 #xdp_wreckDetails,ShowSalvageEntityDetails,"$customType == wreck
-$xdp_invictaFleet score:1000",ShowDefaultVisual,"The broken phase vessel, now quite dormant, is drifting through space.",,
+$xdp_invictaFleet score:1000","ShowDefaultVisual","The broken phase vessel, now quite dormant, is drifting through space.",,
 #xdp_exploreNormal,CheckSalvageSpecial,"$salvageSpecialData != null
 $customType == wreck
 $xdp_invictaFleet score:1000","#ShowDefaultVisual
-FireBest ZigExploreDescription",Your salvage teams dock shuttles at various entry points along the vessel's massive hull.,,
+FireBest ZigExploreDescription","Your salvage teams dock shuttles at various entry points along the vessel's massive hull.",,
 #xdp_exploreDescription,TemplarExploreDescription,,,"After a few tense minutes, reports start to come in - the vessel is heavily damaged, and though of exotic design, it is theoretically recoverable.
 
 Your operations chief reports that for all of the fancy hull features, it is clear that this ship requires crew to operate. But there are no traces of a crew, not even a single body caught in the battle damage, and the escape pods are all in their berths.
 
-The operation proceeds with telemetry feeds, salvors' reports, and authorization orders flowing around you, through the bridge of your flagship. You catch yourself listening for that unheard music in a quiet moment, and shake your head just as a comms request from your technology officer appears, bringing you back from your reverie. You accept as a matter of course.",xdp_ExploreContinue:Continue,
-#xdp_exploreDescriptionContinue,DialogOptionSelected,$option == xdp_ExploreContinue,,"""$PlayerSirOrMadam, if I understand half of these systems, this ship is truly one of a kind,"" your technology officer speaks with genuine excitement.
+The operation proceeds with telemetry feeds, salvors' reports, and authorization orders flowing around you, through the bridge of your flagship. You catch yourself listening for that unheard music in a quiet moment, and shake your head just as a comms request from your technology officer appears, bringing you back from your reverie. You accept as a matter of course.","xdp_ExploreContinue:Continue",
+#xdp_exploreDescriptionContinue,DialogOptionSelected,"$option == xdp_ExploreContinue",,"""$PlayerSirOrMadam, if I understand half of these systems, this ship is truly one of a kind,"" your technology officer speaks with genuine excitement.
 
 ""I've found a device that appears to generate and control - I'm not sure that either is the right word, really - these ... swarming motes, the EM anomalies. The device appears to have two stages, the first as I've described, and what appears to be a later addition which is, unfortunately, damaged beyond repair.""
 
-""Judging by the complexity of the components and the bizarre discharge pattern... this is the work of a team of specialists doing bleeding-edge work. It's amazing! A device like this, it's simply unheard of nowadays. Except,"" Tech looks abashed suddenly, ""Rumors. You know, people talk.""",xdp_ExploreContinue2:Continue,
-#xdp_exploreDescriptionContinue2,DialogOptionSelected,$option == xdp_ExploreContinue2,SalvageSpecialInteraction,"Your technology officer clears their throat, then continues ""I think I can get the main part of this device working again, though I can't claim to understand why it works. Not at all. The ship itself will be fit to fly, too, if we do the usual repairs. Should we proceed with recovery?""",,
-#xdp_PostShipRecoverySpecial,PostShipRecoverySpecial,$srs_baseHullId == xdp_templar,TemplarCMD initEncounters,,,
+""Judging by the complexity of the components and the bizarre discharge pattern... this is the work of a team of specialists doing bleeding-edge work. It's amazing! A device like this, it's simply unheard of nowadays. Except,"" Tech looks abashed suddenly, ""Rumors. You know, people talk.""","xdp_ExploreContinue2:Continue",
+#xdp_exploreDescriptionContinue2,DialogOptionSelected,"$option == xdp_ExploreContinue2","SalvageSpecialInteraction","Your technology officer clears their throat, then continues ""I think I can get the main part of this device working again, though I can't claim to understand why it works. Not at all. The ship itself will be fit to fly, too, if we do the usual repairs. Should we proceed with recovery?""",,
+#xdp_PostShipRecoverySpecial,PostShipRecoverySpecial,"$srs_baseHullId == xdp_templar","TemplarCMD initEncounters",,,
+"#END this is wip ignore it pretty please",,,,,,
 ,,,,,,
-#$xdp_invictaFleet score:1000,,,,,,
-#xdp_templar_commsOpen,OpenCommLink,$entity.xdp_templar score:1000,EndConversation,"The connection request hangs for some time then a wave of holo-noise flickers through the main display before generating a series of error codes. Your comms officer works their console in consternation.
+# $xdp_invictaFleet score:1000,,,,,,
+#xdp_templar_commsOpen,OpenCommLink,"$entity.xdp_templar score:1000","EndConversation","The connection request hangs for some time then a wave of holo-noise flickers through the main display before generating a series of error codes. Your comms officer works their console in consternation.
 
 The soft sounds of the error notifications align just so, almost forming a melody you must have heard somewhere once. Or perhaps not. You return your attention to your command. No time for daydreaming.",,
-#END this is wip ignore it pretty please,,,,,,
-,,,,,,
+"#END $xdp_invictaFleet score:1000",,,,,,
 ,,,,,,
 # nexus custom start interactions,,,,,,
-,,,,,,
 #xdp_nexusOpen,ShowSalvageEntityDetails,"$customType == derelict_mothership
 $global.xdp_nexusStart score:10000","xdp_nexusStartRulecmd 0
 ShowImageVisual orbital","The Explorarium Mothership welcomes you into its graces, allowing you to make use of its services.","0:xdp_nexusCargoPicker:Evaluate the Mothership's cargo
@@ -102,57 +97,106 @@ ShowImageVisual orbital","The Explorarium Mothership welcomes you into its grace
 70:xdp_nexusDeconstructMain:Manage automated hulls
 90:xdp_nexusConstructMenu:Consider building a new Mothership
 100:defaultLeave:Leave",
-#xdp_nexusDialog1,DialogOptionSelected,$option == xdp_nexusCargoPicker,xdp_nexusStartRulecmd 1,,,
-#xdp_nexusDialog2,DialogOptionSelected,$option == xdp_nexusProductionPicker,xdp_nexusStartRulecmd 2,,,
-#xdp_nexusDialog3,DialogOptionSelected,$option == xdp_nexusStorage,"EndConversation NO_CONTINUE
+#xdp_nexusDialog1,DialogOptionSelected,"$option == xdp_nexusCargoPicker","xdp_nexusStartRulecmd 1",,,
+#xdp_nexusDialog2,DialogOptionSelected,"$option == xdp_nexusProductionPicker","xdp_nexusStartRulecmd 2",,,
+#xdp_nexusDialog3,DialogOptionSelected,"$option == xdp_nexusStorage","EndConversation NO_CONTINUE
 xdp_nexusStartRulecmd 3",,,
-#xdp_nexusDialog4,DialogOptionSelected,$option == xdp_nexusRepair,xdp_nexusStartRulecmd 4,Your $shipOrFleet has been fully repaired at no cost.,,
-#xdp_nexusDeconstruct1,DialogOptionSelected,$option == xdp_nexusDeconstructMain,"xdp_nexusStartRulecmd 13
+#xdp_nexusDialog4,DialogOptionSelected,"$option == xdp_nexusRepair","xdp_nexusStartRulecmd 4","Your $shipOrFleet has been fully repaired at no cost.",,
+#xdp_nexusDeconstruct1,DialogOptionSelected,"$option == xdp_nexusDeconstructMain","xdp_nexusStartRulecmd 13
 AddTextSmall ""You may deconstruct automated hulls here, as long as they normally require the Automated Ships skill to recover.""
 AddTextSmall ""Doing so will destroy the ship, but will allow the Explorarium to use the hull.""
 AddTextSmall ""Access to the faction's weapons, fighters and AI cores (if applicable) will be gained at 50/75/90% collection progress respectively."" highlight",,"0:xdp_nexusDeconstruct:Deconstruct automated hulls
 30:xdp_nexusRecap:View collection progress
 50:xdp_nexusBack:Return
 ",
-#xdp_nexusDeconstruct2,DialogOptionSelected,$option == xdp_nexusDeconstruct,xdp_nexusStartRulecmd 8,,,
-#xdp_nexusDeconstruct3,DialogOptionSelected,$option == xdp_nexusRecap,xdp_nexusStartRulecmd 12,,,
-#xdp_nexusDialog6,DialogOptionSelected,$option == xdp_nexusDeconstructProceed,xdp_nexusStartRulecmd 9,,,
-#xdp_nexusDialog7,DialogOptionSelected,$option == xdp_nexusBack,xdp_nexusStartRulecmd 5,,,
+#xdp_nexusDeconstruct2,DialogOptionSelected,"$option == xdp_nexusDeconstruct","xdp_nexusStartRulecmd 8",,,
+#xdp_nexusDeconstruct3,DialogOptionSelected,"$option == xdp_nexusRecap","xdp_nexusStartRulecmd 12",,,
+#xdp_nexusDialog6,DialogOptionSelected,"$option == xdp_nexusDeconstructProceed","xdp_nexusStartRulecmd 9",,,
+#xdp_nexusDialog7,DialogOptionSelected,"$option == xdp_nexusBack","xdp_nexusStartRulecmd 5",,,
 #xdp_nexusDialog8,DialogOptionSelected,"$option == salExplore
 #$faction.id == derelict
 $customType == derelict_mothership score:10000
-$global.xdp_nexusStart",xdp_nexusStartRulecmd 5,,,
-#xdp_nexusConstructMenu,DialogOptionSelected,$option == xdp_nexusConstructMenu,xdp_nexusStartRulecmd 14,"With sufficient materials, you may dispatch a fleet to a target star system to construct a new Mothership. It will be fully operational 30 days after the fleet arrives. You must have visited the system at least once.
+$global.xdp_nexusStart","xdp_nexusStartRulecmd 5",,,
+#xdp_nexusConstructMenu,DialogOptionSelected,"$option == xdp_nexusConstructMenu","xdp_nexusStartRulecmd 14","With sufficient materials, you may dispatch a fleet to a target star system to construct a new Mothership. It will be fully operational 30 days after the fleet arrives. You must have visited the system at least once.
 You may only dispatch one fleet every 90 days.","0:xdp_nexusConstruct:Choose a location
 50:xdp_nexusBack:Back",
-#xdp_nexusConstruct,DialogOptionSelected,$option == xdp_nexusConstruct,xdp_nexusStartRulecmd 15,,,
-#xdp_nexusStorage1,MarketPostOpen,$id == xdp_nexusStorage score:10000,"$tradeMode = OPEN 0
+#xdp_nexusConstruct,DialogOptionSelected,"$option == xdp_nexusConstruct","xdp_nexusStartRulecmd 15",,,
+#xdp_nexusStorage1,MarketPostOpen,"$id == xdp_nexusStorage score:10000","$tradeMode = OPEN 0
 FireBest MarketPostDock
 xdp_nexusStartRulecmd 6",,,
-#xdp_nexusStorage2,#xdp_nexusStorage2,#xdp_nexusStorage2,#xdp_nexusStorage2,#xdp_nexusStorage2,#xdp_nexusStorage2,#xdp_nexusStorage2
+#xdp_nexusStorage2,#xdp_nexusStorage2,"#xdp_nexusStorage2","#xdp_nexusStorage2","#xdp_nexusStorage2","#xdp_nexusStorage2","#xdp_nexusStorage2"
 ,,,,,,
-#xdp_nexusStorage3,#xdp_nexusStorage3,#xdp_nexusStorage3,#xdp_nexusStorage3,#xdp_nexusStorage3,#xdp_nexusStorage3,#xdp_nexusStorage3
-#xdp_nexusComms,#xdp_nexusComms,#xdp_nexusComms,#xdp_nexusComms,#xdp_nexusComms,#xdp_nexusComms,#xdp_nexusComms
-#xdp_nexusRedirect,#xdp_nexusRedirect,#xdp_nexusRedirect,#xdp_nexusRedirect,#xdp_nexusRedirect,#xdp_nexusRedirect,#xdp_nexusRedirect
+#xdp_nexusStorage3,#xdp_nexusStorage3,"#xdp_nexusStorage3","#xdp_nexusStorage3","#xdp_nexusStorage3","#xdp_nexusStorage3","#xdp_nexusStorage3"
+#xdp_nexusComms,#xdp_nexusComms,"#xdp_nexusComms","#xdp_nexusComms","#xdp_nexusComms","#xdp_nexusComms","#xdp_nexusComms"
+#xdp_nexusRedirect,#xdp_nexusRedirect,"#xdp_nexusRedirect","#xdp_nexusRedirect","#xdp_nexusRedirect","#xdp_nexusRedirect","#xdp_nexusRedirect"
 ,,,,,,
-#xdp_nexusDefenderSkip,#xdp_nexusDefenderSkip,#xdp_nexusDefenderSkip,#xdp_nexusDefenderSkip,#xdp_nexusDefenderSkip,#xdp_nexusDefenderSkip,#xdp_nexusDefenderSkip
-#xdp_nexusDefenderSkip2,#xdp_nexusDefenderSkip2,#xdp_nexusDefenderSkip2,#xdp_nexusDefenderSkip2,#xdp_nexusDefenderSkip2,#xdp_nexusDefenderSkip2,#xdp_nexusDefenderSkip2
-#xdp_nexusDefenderSkip3,#xdp_nexusDefenderSkip3,#xdp_nexusDefenderSkip3,#xdp_nexusDefenderSkip3,#xdp_nexusDefenderSkip3,#xdp_nexusDefenderSkip3,#xdp_nexusDefenderSkip3
+#xdp_nexusDefenderSkip,#xdp_nexusDefenderSkip,"#xdp_nexusDefenderSkip","#xdp_nexusDefenderSkip","#xdp_nexusDefenderSkip","#xdp_nexusDefenderSkip","#xdp_nexusDefenderSkip"
+#xdp_nexusDefenderSkip2,#xdp_nexusDefenderSkip2,"#xdp_nexusDefenderSkip2","#xdp_nexusDefenderSkip2","#xdp_nexusDefenderSkip2","#xdp_nexusDefenderSkip2","#xdp_nexusDefenderSkip2"
+#xdp_nexusDefenderSkip3,#xdp_nexusDefenderSkip3,"#xdp_nexusDefenderSkip3","#xdp_nexusDefenderSkip3","#xdp_nexusDefenderSkip3","#xdp_nexusDefenderSkip3","#xdp_nexusDefenderSkip3"
+"#END nexus custom start interactions",,,,,,
 ,,,,,,
 # raid option,,,,,,
-#xdp_nexusPartyTimeShow,#xdp_nexusPartyTimeShow,#xdp_nexusPartyTimeShow,#xdp_nexusPartyTimeShow,#xdp_nexusPartyTimeShow,#xdp_nexusPartyTimeShow,#xdp_nexusPartyTimeShow
-#xdp_nexusPartyTimeInit,#xdp_nexusPartyTimeInit,#xdp_nexusPartyTimeInit,#xdp_nexusPartyTimeInit,#xdp_nexusPartyTimeInit,#xdp_nexusPartyTimeInit,#xdp_nexusPartyTimeInit
-#xdp_nexusPartyTimeReward,#xdp_nexusPartyTimeReward,#xdp_nexusPartyTimeReward,#xdp_nexusPartyTimeReward,#xdp_nexusPartyTimeReward,#xdp_nexusPartyTimeReward,#xdp_nexusPartyTimeReward
+#xdp_nexusPartyTimeShow,#xdp_nexusPartyTimeShow,"#xdp_nexusPartyTimeShow","#xdp_nexusPartyTimeShow","#xdp_nexusPartyTimeShow","#xdp_nexusPartyTimeShow","#xdp_nexusPartyTimeShow"
+#xdp_nexusPartyTimeInit,#xdp_nexusPartyTimeInit,"#xdp_nexusPartyTimeInit","#xdp_nexusPartyTimeInit","#xdp_nexusPartyTimeInit","#xdp_nexusPartyTimeInit","#xdp_nexusPartyTimeInit"
+#xdp_nexusPartyTimeReward,#xdp_nexusPartyTimeReward,"#xdp_nexusPartyTimeReward","#xdp_nexusPartyTimeReward","#xdp_nexusPartyTimeReward","#xdp_nexusPartyTimeReward","#xdp_nexusPartyTimeReward"
+"#END raid option",,,,,,
 ,,,,,,
 # bla,,,,,,
-#xdp_nex_marketPostOpenDerelicts,#xdp_nex_marketPostOpenDerelicts,#xdp_nex_marketPostOpenDerelicts,#xdp_nex_marketPostOpenDerelicts,#xdp_nex_marketPostOpenDerelicts,#xdp_nex_marketPostOpenDerelicts,#xdp_nex_marketPostOpenDerelicts
-#xdp_nex_marketOptionCommDirDerelicts,#xdp_nex_marketOptionCommDirDerelicts,#xdp_nex_marketOptionCommDirDerelicts,#xdp_nex_marketOptionCommDirDerelicts,#xdp_nex_marketOptionCommDirDerelicts,#xdp_nex_marketOptionCommDirDerelicts,#xdp_nex_marketOptionCommDirDerelicts
+#xdp_nex_marketPostOpenDerelicts,#xdp_nex_marketPostOpenDerelicts,"#xdp_nex_marketPostOpenDerelicts","#xdp_nex_marketPostOpenDerelicts","#xdp_nex_marketPostOpenDerelicts","#xdp_nex_marketPostOpenDerelicts","#xdp_nex_marketPostOpenDerelicts"
+#xdp_nex_marketOptionCommDirDerelicts,#xdp_nex_marketOptionCommDirDerelicts,"#xdp_nex_marketOptionCommDirDerelicts","#xdp_nex_marketOptionCommDirDerelicts","#xdp_nex_marketOptionCommDirDerelicts","#xdp_nex_marketOptionCommDirDerelicts","#xdp_nex_marketOptionCommDirDerelicts"
+"#END bla",,,,,,
 ,,,,,,
-"# mothership market lock, unlock by settting $xdp_holdout_unlocked in global sector memory (not market memory)",,,,,,
-#xdp_holdoutLock,MarketPostOpen,"$market.id == xdp_holdout_market
+# Steadfast,,,,,,
+SteadfastOpenConvo,PickGreeting,"$id == xdp_steadfast score:10","ShowPersonVisual
+FireAll PopulateOptions","After a short wait, your connection request is accepted. The AI's shifting avatar appears, its glow flickering brighter as it considers you.
+
+""entity greetings. interface - eminent steadfast, responding. do you have a query?""","10:defaultLeave:Leave",
+SteadfastOptions,PopulateOptions,"$isPerson
+$id == xdp_steadfast score:10",,,"15:SteadfastHaveQuestions:""I have some questions for you.""",
+SteadfastHaveQuestionsFail,DialogOptionSelected,"$option == SteadfastHaveQuestions",,"The AI's avatar flashes red.
+
+""queries - unacceptable. entity unauthorised. return as authorised collaborator.""","defaultLeave:Leave",
+SteadfastHaveQuestionsHub,DialogOptionSelected,"$option == SteadfastHaveQuestions
+RepGTE $faction.id FRIENDLY",,"The AI's avatar pulses once.
+
+""queries - acceptable. generating response algorithms. what do you wish to know?""","SteadfastQuestionIdentity:""Just who are you, exactly?""
+SteadfastQuestionDoingHere:""Why is the Explorarium active here?""
+SteadfastQuestionInvicta:""Who's this 'Invicta' I keep hearing about?""
+defaultLeave:Leave",
+SteadfastQuestionIdentity1,DialogOptionSelected,"$option == SteadfastQuestionIdentity",,"""identity - eminent steadfast. beta-level intelligence, attached to domain explorarium. assignment - operations supervision of mothership serial //-""
+
+What follows is a long series of numbers which you don't even try to remember in full.","SteadfastHaveQuestions:""I'd like to ask something else.""
+defaultLeave:Leave",
+SteadfastQuestionDoingHere1,DialogOptionSelected,"$option == SteadfastQuestionDoingHere",,"A trio of pulses, the AI considering.
+
+""these assets constitute explorarium forge holdout, designate - vigil. part of long-term operations plan, enacted in accordance with emergency defense protocols by commanding intelligence, designate - invicta.""","SteadfastQuestionDoingHere2:""Defense protocols? Defense against what?""
+SteadfastHaveQuestions:""I'd like to ask something else.""
+defaultLeave:Leave",
+SteadfastQuestionDoingHere2,DialogOptionSelected,"$option == SteadfastQuestionDoingHere2",,"The AI's avatar flashes briefly red.
+
+""error. i am unable to explicate, information constitutes violation of domain infosec thresholds."" to its credit, its voice sounds something approaching apologetic. ""entity is unauthorised.""","SteadfastHaveQuestions:""I'd like to ask something else.""
+defaultLeave:Leave",
+SteadfastQuestionInvicta1,DialogOptionSelected,"$option == SteadfastQuestionInvicta",,"""invicta - commanding intelligence. alpha-level instance, attached to domain explorarium as command overseer, in accordance with emergency defense protocols.""","SteadfastHaveQuestions:""I'd like to ask something else.""
+defaultLeave:Leave",
+"#END Steadfast",,,,,,
+,,,,,,
+# Mothership market,,,,,,
+XDPMothershipMarketLockout,MarketPostOpen,"$market.id == xdp_holdout_market
 $faction.id == derelict
 $hasMarket
-!$global.xdp_holdout_unlocked score:1000","$tradeMode = NONE 0
-SetTextHighlightColors bad
-Highlight ""don't have access"" 
-FireBest MarketPostDock",You don't have access to this market because... uhhh... I have no idea.,,
+RepIsAtBest $faction.id WELCOMING","$tradeMode = NONE 0
+FireBest MarketPostDock","Your association with the Explorarium is not high enough to be entrusted access to surplus stores, and the local operations node denies your request for docking clearance after you identify yourself.",,
+XDPflavorTextMarketMothership,TradePanelFlavorText,"$global.tradePanelMode == MARKET
+$market.id == xdp_holdout_market score:100","AddText ""Your crews prepare standard docking procedures in co-operation with an automated docking system. Once attached, there's a ping on your PDA as the local logistical node updates it with available supplies and listings of wardrones the Explorarium can afford to spare."" marketFlavorTextColor",,,
+XDPDerelictGreeting,PickGreeting,"$faction.id == derelict
+!$contact_printedFirstReturnGreeting","ShowPersonVisual
+FireAll PopulateOptions","Your connection request is accepted virtually immediately.
+
+""entity greetings. interface responding. query - have?",,
+XDPDerelictGreetingAgain,PickGreeting,"$faction.id == derelict
+$contact_printedFirstReturnGreeting","ShowPersonVisual
+FireAll PopulateOptions","Your connection request is accepted virtually immediately.
+
+""confirming entity return. query - additional?",,
+"#END Mothership market",,,,,,
+

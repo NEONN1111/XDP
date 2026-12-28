@@ -227,7 +227,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 
 		SectorEntityToken deadgate = system.addCustomEntity(
 				"xdp_deadgate",
-				"Inactive Gate",
+				"Vigil Gate",
 				"inactive_gate",
 				"derelict");
 		deadgate.setCircularOrbitPointingDown(gate, 270, 4900, 175);

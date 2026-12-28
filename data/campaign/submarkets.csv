@@ -1,4 +1,4 @@
 id,name,faction,desc,script,icon,order
-xdp_forgeshipmarket,Mothership,derelict,"Surplus materiel mined from within-system, and the augmented proxy drones that the forgeship churns out day after day.
+xdp_forgeshipmarket,Mothership,derelict,"Surplus materials, ships and arms produced by the mothership's ever-churning forges.
 
-Commodities and weaponry are available for sale to any Dustkeeper collaborator. Automated ships are only sold to those with the expertise to use them.",neon.xdp.data.scripts.campaign.submarkets.XDP_MotherShipMarket,,0
+Automated ships are only sold to those with the expertise to use them.",neon.xdp.data.scripts.campaign.submarkets.XDP_MotherShipMarket,,0

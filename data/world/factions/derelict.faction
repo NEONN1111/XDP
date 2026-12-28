@@ -199,6 +199,13 @@
 		"ranks":{
 		},
 		"posts":{
+        	"baseCommander":{"name":"Strategic Node"},
+        	"stationCommander":{"name":"Tactical Node"},
+        	"portmaster":{"name":"Dockyard Node"},
+
+        	"supplyOfficer":{"name":"Logistical Node"},
+
+        	"administrator":{"name":"Operations Node"},
 		},
 	},
 },
