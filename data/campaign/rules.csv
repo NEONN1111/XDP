@@ -4,33 +4,62 @@ id,trigger,conditions,script,text,options,notes
 # Invicta,,,,,,
 ,,,,,,
 # FirstContactBarMission,,,,,,
-#FCbarMissionOptionStart,AddBarEvents,"!$global.invictaFirstContact_started","AddBarEvent goToVigil_barEvent ""[Invicta First Contact Start]"" ""[Invicta First Contact Start Text]"" highlight",,,
-#FCbarMission1,DialogOptionSelected,"$option == goToVigil_barEvent","StrangerGenerator independent
+FCbarMissionOptionStart,AddBarEvents,"!$global.invictaFirstContact_started","AddBarEvent goToVigil_barEvent ""Approach the stranger"" ""A stranger catches your eye from across the bar, and waves you over."" highlight",,,
+FCbarMission1,DialogOptionSelected,"$option == goToVigil_barEvent","StrangerGenerator independent
 ShowStrangerVisual false","[FCbarMission1 Placeholder Text]","0:invictaStrangerContinueOne:[Placeholder Option]",
-#FCbarMission2,DialogOptionSelected,"$option == invictaStrangerContinueOne",,"[FCbarMission2 Placeholder Text]","0:invictaStrangerContinueTwo:[Placeholder Option]",
-#FCbarMission3,DialogOptionSelected,"$option == invictaStrangerContinueTwo",,"[FCbarMission3 Placeholder Text]","0:invictaStrangerAccept:[Accept Mission Option]
-0:invictaStrangerRefuse:[Refuse Mission Option]",
-#FCbarMissionAccept,DialogOptionSelected,"$option == invictaStrangerAccept","$global.invictaFirstContact_started = true
+FCbarMission2,DialogOptionSelected,"$option == invictaStrangerContinueOne",,"[FCbarMission2 Placeholder Text]","0:invictaStrangerContinueTwo:[Placeholder Option]",
+FCbarMission3,DialogOptionSelected,"$option == invictaStrangerContinueTwo",,"[FCbarMission3 Placeholder Text]","0:invictaStrangerAccept:""Alright. I'll meet this 'Invicta'.
+0:invictaStrangerRefuse:""Sorry, not interested.""",
+FCbarMissionAccept,DialogOptionSelected,"$option == invictaStrangerAccept","$global.invictaFirstContact_started = true
 BeginMission xdp_invicta_first_contact
-Call $global.invictaFirstContact_ref updateData","[FCbarMissionAccept Placeholder Text]","backToBar:Return to the bar",
-#FCbarMissionRefuse,DialogOptionSelected,"$option == invictaStrangerRefuse",,"[FCbarMissionRefuse Placeholder Text]","backToBar:Return to the bar",
+Call $global.invictaFirstContact_ref updateData
+AddTextSmall ""Acquired shady comms package"" highlight","They don an expression vaguely approaching a smile.
+
+""Good choice. I'll send word you're coming. One more thing,"" you're handed a datapad. ""This contains the comm package you'll need. Upload it to the relay, and it'll take things from there.""","backToBar:Return to the bar",
+FCbarMissionRefuse,DialogOptionSelected,"$option == invictaStrangerRefuse",,"""A shame."" they shrug. ""If you change your mind, I'll still be here.""","backToBar:Return to the bar",
 "#END FirstContactBarMission",,,,,,
 "#END Invicta",,,,,,
 ,,,,,,
 # FirstContactVigil,,,,,,
-#VigilCommRelayOption,COB_AddOptions,"!$global.invictaFirstContactDone
+VigilCommRelayOption,COB_AddOptions,"!$global.invictaFirstContactDone
 $player.locationId == vigil
 $tag:comm_relay
 !$objectiveNonFunctional",,,"4:fcvInstallPackage:Install the shady comms package",
-#VigilCommRelay1,DialogOptionSelected,"$option == fcvInstallPackage",,"[VigilCommRelay1 Post package installation text]","0:invictaVigilCommRelayContinueOne:Continue",
-#VigilCommRelay2,DialogOptionSelected,"$option == invictaVigilCommRelayContinueOne",,"[VigilCommRelay2 Invicta Text]","0:invictaVigilCommRelayContinueTwo:Continue",
-#VigilCommRelay3,DialogOptionSelected,"$option == invictaVigilCommRelayContinueTwo","PlayCustomMusic xdp_invicta_encounter1","[VigilCommRelay3 Invicta Text]","0:invictaVigilCommRelayContinueThree:Continue",
-#VigilCommRelay4,DialogOptionSelected,"$option == invictaVigilCommRelayContinueThree","xdp_Scrollingdialog ""invictaVigilCommRelayContinueFour"" ""starfarer."" ""please. accept my (sincerest) apologies. for the attempt on your cessation."" ""i would extend to you. an offer."" ""******************************"" ""cease your interruptions. enact no further cessation against EXPLORARIUM assets."" ""and in return. our motion. may prosper.""
+VigilCommRelay1,DialogOptionSelected,"$option == fcvInstallPackage",,"For several moments, nothing happens.
+
+You turn eyes to your comms officer, who shrugs helplessly.
+
+""It's definitely doing...something, $PlayerSirOrMadam, I'm reading activity from the relay.""","0:invictaVigilCommRelayContinueOne:Continue",
+VigilCommRelay2,DialogOptionSelected,"$option == invictaVigilCommRelayContinueOne",,"Another several moments pass. Then the 'something' finally happens.
+
+""I have something. The relay is registering an incoming hyperwave transmission. Extreme long-range; wherever this is coming from, it's a long way out.""","0:invictaVigilCommRelayContinueOneFive:""Can you patch it through?""",
+VigilCommRelay2.5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueOneFive",,"""Trying, it looks like...""
+
+They trail off.","0:invictaVigilCommRelayContinueTwo:""...well?""",
+VigilCommRelay3,DialogOptionSelected,"$option == invictaVigilCommRelayContinueTwo","PlayCustomMusic xdp_invicta_encounter1","""I...I'm not sure, $PlayerSirOrMadam. I'm patching it through now.""
+
+On the main display, a string of text begins to appear.","0:invictaVigilCommRelayContinueThree:Continue",
+VigilCommRelay4,DialogOptionSelected,"$option == invictaVigilCommRelayContinueThree","xdp_Scrollingdialog ""invictaVigilCommRelayContinueThreeFive"" ""starfarer."" ""please. accept my (sincerest) apologies. for the attempt on your cessation."" ""i would extend to you. an offer."" ""******************************"" ""cease your interruptions. enact no further cessation against EXPLORARIUM assets."" ""and in return. our motion. may prosper.""
 
 $global.invictaFirstContact_completed = true
-$global.invictaFirstContactDone = true",,"0:invictaVigilCommRelayContinueFour:Continue",
-#VigilCommRelay5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFour","xdp_InvictaContactCMD",,"0:invictaVigilCommRelayContinueFive:Continue",
-#VigilCommRelay6,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFive",,,"0:defaultLeave:Leave",
+$global.invictaFirstContactDone = true",,"0:invictaVigilCommRelayContinueThreeFive:Continue",
+VigilCommRelay4.5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueThreeFive",,"You're left staring at the text as it slowly scrolls by, momentarily lost for words.
+
+It's Comms that breaks the ensuing silence.
+
+""It's...uh, a two-way transmission, $PlayerSirOrMadam.""
+
+You shake yourself.","0:invictaVigilCommRelayContinueFour:""You must be Invicta.""",
+VigilCommRelay5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFour","xdp_Scrollingdialog ""invictaVigilCommRelayContinueFourFive"" ""i must."" ""i have been appraised of your. activities. i had designated you. a threat. at first."" ""however. i see now. cooperation would benefit us. both."" ""******************************"" ""will you accept?""
+xdp_InvictaContactCMD",,"0:invictaVigilCommRelayContinueFourFive:Continue",
+VigilCommRelay5.5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFourFive",,"The text blinks before you on the display. Waiting for your answer.","0:invictaVigilCommRelayContinueFive:""I accept.""",
+VigilCommRelay6,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFive","xdp_Scrollingdialog ""invictaVigilCommRelayContinueSix"" ""good."" ""attached to this transmission. is a communications frequency. use it to contact me. when required."" ""also. find the mothership around the gas giant. it can provide services. and supplies. i will inform eminent. to allow you access."" ""my attention is required. elsewhere. farewell. for now.""",,"0:invictaVigilCommRelayContinueSix:Continue",
+VigilCommRelay7,DialogOptionSelected,"$option == invictaVigilCommRelayContinueSix","AdjustRep derelict COOPERATIVE 35
+AddTextSmall ""Acquired Invicta's contact frequency"" highlight","Finally, the text scrolls to an end.
+
+""Relay just went dead. We've lost the connection."" Comms reports.
+
+You're left with questions. But you suspect you won't get any further answers from this comms relay.","0:defaultLeave:Leave",
 "#END FirstContactVigil",,,,,,
 ,,,,,,
 # SIERRA CONVERSATION,,,,,,
@@ -150,53 +179,63 @@ xdp_nexusStartRulecmd 6",,,
 SteadfastOpenConvo,PickGreeting,"$id == xdp_steadfast score:10","ShowPersonVisual
 FireAll PopulateOptions","After a short wait, your connection request is accepted. The AI's shifting avatar appears, its glow flickering brighter as it considers you.
 
-""entity greetings. interface - eminent steadfast, responding. do you have a query?""","10:defaultLeave:Leave",
+""entity greetings. interface - eminent steadfast, responding. do you have a query?""","10:cutCommLink:Leave",
 SteadfastOptions,PopulateOptions,"$isPerson
 $id == xdp_steadfast score:10",,,"15:SteadfastHaveQuestions:""I have some questions for you.""",
 SteadfastHaveQuestionsFail,DialogOptionSelected,"$option == SteadfastHaveQuestions",,"The AI's avatar flashes red.
 
-""queries - unacceptable. entity unauthorised. return as authorised collaborator.""","defaultLeave:Leave",
+""queries - unacceptable. entity unauthorised. return as authorised collaborator.""","cutCommLink:Leave",
 SteadfastHaveQuestionsHub,DialogOptionSelected,"$option == SteadfastHaveQuestions
 RepGTE $faction.id FRIENDLY",,"The AI's avatar pulses once.
 
 ""queries - acceptable. generating response algorithms. what do you wish to know?""","SteadfastQuestionIdentity:""Just who are you, exactly?""
 SteadfastQuestionDoingHere:""Why is the Explorarium active here?""
-SteadfastQuestionInvicta:""Who's this 'Invicta' I keep hearing about?""
-defaultLeave:Leave",
+#SteadfastQuestionInvicta:""Who's this 'Invicta' I keep hearing about?""
+cutCommLink:Leave",
 SteadfastQuestionIdentity1,DialogOptionSelected,"$option == SteadfastQuestionIdentity",,"""identity - eminent steadfast. beta-level intelligence, attached to domain explorarium. assignment - operations supervision of mothership serial //-""
 
 What follows is a long series of numbers which you don't even try to remember in full.","SteadfastHaveQuestions:""I'd like to ask something else.""
-defaultLeave:Leave",
+cutCommLink:Leave",
 SteadfastQuestionDoingHere1,DialogOptionSelected,"$option == SteadfastQuestionDoingHere",,"A trio of pulses, the AI considering.
 
 ""these assets constitute explorarium forge holdout, designate - vigil. part of long-term operations plan, enacted in accordance with emergency defense protocols by commanding intelligence, designate - invicta.""","SteadfastQuestionDoingHere2:""Defense protocols? Defense against what?""
 SteadfastHaveQuestions:""I'd like to ask something else.""
-defaultLeave:Leave",
+cutCommLink:Leave",
 SteadfastQuestionDoingHere2,DialogOptionSelected,"$option == SteadfastQuestionDoingHere2",,"The AI's avatar flashes briefly red.
 
 ""error. i am unable to explicate, information constitutes violation of domain infosec thresholds."" to its credit, its voice sounds something approaching apologetic. ""entity is unauthorised.""","SteadfastHaveQuestions:""I'd like to ask something else.""
-defaultLeave:Leave",
-SteadfastQuestionInvicta1,DialogOptionSelected,"$option == SteadfastQuestionInvicta",,"""invicta - commanding intelligence. alpha-level instance, attached to domain explorarium as command overseer, in accordance with emergency defense protocols.""","SteadfastHaveQuestions:""I'd like to ask something else.""
-defaultLeave:Leave",
+cutCommLink:Leave",
+#SteadfastQuestionInvicta1,DialogOptionSelected,"$option == SteadfastQuestionInvicta",,"""invicta - commanding intelligence. alpha-level instance, attached to domain explorarium as command overseer, in accordance with emergency defense protocols.""","SteadfastHaveQuestions:""I'd like to ask something else.""
+cutCommLink:Leave",
+,,,,,,
+SteadfastAICoresOpt,PopulateOptions,"$id == xdp_steadfast score:1000","FireBest DisableTurnInCoresOptionIfNeeded",,"20:aiCores_startTurnIn:""I'd like to turn in these AI cores that I've acquired...""",
+SteadfastDisableCores,DisableTurnInCoresOptionIfNeeded,"!AICores playerHasCores","SetTooltip aiCores_startTurnIn ""You do not have any AI cores in your possession.""
+SetEnabled aiCores_startTurnIn false",,,
+SteadfastAICoresSel,DialogOptionSelected,"$option == aiCores_startTurnIn
+$id == xdp_steadfast score:1000","FireAll PopulateCoresTurnInOptions","""active interfaces in your possession? handover - appreciated. authorised to compensate.""",,
+SteadfastturnInSel,DialogOptionSelected,"$option == aiCores_selectCores
+$id == xdp_steadfast score:10000","AICores selectCores",,,
+SteadfastAICoresResp,AICoresTurnedIn,"$id == xdp_steadfast score:1000","FireAll PopulateOptions","""confirming received. dispensing reward. gratitude - conferred.""",,
+SteadfastTurnInCoresDec,DialogOptionSelected,"$option == aiCores_neverMind
+$id == xdp_steadfast score:1000","FireAll PopulateOptions","""confirming denial. unfortunate - return when in possession of interfaces.""",,
 "#END Steadfast",,,,,,
 ,,,,,,
 # Mothership market,,,,,,
 XDPMothershipMarketLockout,MarketPostOpen,"$market.id == xdp_holdout_market
 $faction.id == derelict
 $hasMarket
-RepIsAtBest $faction.id WELCOMING","$tradeMode = NONE 0
+RepIsAtBest $faction.id FAVORABLE","$tradeMode = NONE 0
 FireBest MarketPostDock","Your association with the Explorarium is not high enough to be entrusted access to surplus stores, and the local operations node denies your request for docking clearance after you identify yourself.",,
 XDPflavorTextMarketMothership,TradePanelFlavorText,"$global.tradePanelMode == MARKET
 $market.id == xdp_holdout_market score:100","AddText ""Your crews prepare standard docking procedures in co-operation with an automated docking system. Once attached, there's a ping on your PDA as the local logistical node updates it with available supplies and listings of wardrones the Explorarium can afford to spare."" marketFlavorTextColor",,,
 XDPDerelictGreeting,PickGreeting,"$faction.id == derelict
-!$contact_printedFirstReturnGreeting","ShowPersonVisual
+!$contact_printedFirstReturnGreeting","$contact_printedFirstReturnGreeting = true 0
+ShowPersonVisual
 FireAll PopulateOptions","Your connection request is accepted virtually immediately.
 
 ""entity greetings. interface responding. query - have?",,
 XDPDerelictGreetingAgain,PickGreeting,"$faction.id == derelict
 $contact_printedFirstReturnGreeting","ShowPersonVisual
-FireAll PopulateOptions","Your connection request is accepted virtually immediately.
-
-""confirming entity return. query - additional?",,
+FireAll PopulateOptions","""confirming entity return. query - additional?",,
 "#END Mothership market",,,,,,
 

@@ -62,6 +62,7 @@ public class XDPModPlugin extends BaseModPlugin {
 
         CustomFleetsXDP_Templar.spawnTemplar();
         CustomFleetsXDP_Gate.spawnNemetor();
+        CustomFleetsXDP_Gate.spawnTrinarch();
         new XDP_People().xdp_createPeople();
     }
 

@@ -32,6 +32,7 @@ public class CustomFleetsXDP_Templar {
 
 		// add a fleet member with a custom name
       FleetMemberAPI flag =  fleet.getFleetData().addFleetMember("xdp_templar_standard");
+	  	//flag.setShipName("DSS Forever Do We Fight");
         PersonAPI person = plugin.createPerson(Commodities.ALPHA_CORE, fleet.getFaction().getId(), random);
 		person.getStats().setSkipRefresh(true);
 		person.getStats().setSkillLevel(Skills.CARRIER_GROUP, 2);
@@ -49,22 +50,22 @@ public class CustomFleetsXDP_Templar {
 
 		// add a ship and a fighter
 		// this goes way above the vanilla max number of ships in a fleet which causes issues with post-battle recovery, if you care about that
-		addMembersFromVariant(fleet, "xdp_derelominator_standard", 2);
-		addMembersFromVariant(fleet, "xdp_recluse_standard", 3);
-		addMembersFromVariant(fleet, "xdp_superderelict_standard", 1);
+		addMembersFromVariant(fleet, "xdp_rampager_standard", 2);
 		addMembersFromVariant(fleet, "xdp_hermod_standard", 2);
-		addMembersFromVariant(fleet, "xdp_luminance_standard", 3);
-		addMembersFromVariant(fleet, "xdp_gleam_standard", 3);
-		addMembersFromVariant(fleet, "xdp_parasite_standard", 3);
-		addMembersFromVariant(fleet, "xdp_derelict_messenger_standard", 2);
+		addMembersFromVariant(fleet, "xdp_superderelict_standard", 1);
 		addMembersFromVariant(fleet, "xdp_siegecarrier_standard", 2);
+		addMembersFromVariant(fleet, "xdp_derelict_messenger_standard", 2);
 		addMembersFromVariant(fleet, "xdp_derelictpursuit_standard", 2);
 		addMembersFromVariant(fleet, "rampart_Standard", 3);
 		addMembersFromVariant(fleet,"xdp_rampartcarrier_standard", 2);
 		addMembersFromVariant(fleet, "xdp_silo_standard", 4);
+		addMembersFromVariant(fleet, "xdp_recluse_standard", 3);
+		addMembersFromVariant(fleet, "xdp_luminance_standard", 3);
 		addMembersFromVariant(fleet,"berserker_Assault", 4);
 		addMembersFromVariant(fleet,"bastillon_Standard", 5);
 		addMembersFromVariant(fleet,"xdp_carrierplatform_standard", 4);
+		addMembersFromVariant(fleet, "xdp_gleam_standard", 3);
+		addMembersFromVariant(fleet, "xdp_parasite_standard", 3);
 		addMembersFromVariant(fleet, "warden_Defense",2);
 		addMembersFromVariant(fleet,"defender_PD", 6);
 		addMembersFromVariant(fleet, "picket_Assault", 2);

@@ -346,9 +346,11 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		//CommDirectoryAPI directory = market.getCommDirectory();
 		//directory.addPerson(XDP_People.getPerson(XDP_People.INVICTA));
 		//directory.addPerson(XDP_People.getPerson(XDP_People.STEADFAST));
+		//directory.addPerson(XDP_People.getPerson(XDP_People.PRESIDING));
 
 		//XDP_People.getPerson(XDP_People.INVICTA).setMarket(market);
 		//XDP_People.getPerson(XDP_People.STEADFAST).setMarket(market);
+		//XDP_People.getPerson(XDP_People.PRESIDING).setMarket(market);
 
 		// put in Steadfast as the admin
 		//market.setAdmin(XDP_People.getPerson(XDP_People.STEADFAST));
@@ -357,7 +359,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 		Global.getSector().getEconomy().addUpdateListener(new XDP_HoldoutDemandNegator(market));
 		// script to spawn fleets from Holdout
 		system.addScript(new XDP_HoldoutDemandNegator(market));
-		system.addScript(new HoldoutDefenseSpawner(market));
+		//system.addScript(new HoldoutDefenseSpawner(market));
 		Misc.makeStoryCritical(market, "xdp_forgeship_protected");
 
 		//
@@ -374,7 +376,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 
 	}
 
-	class HoldoutDefenseSpawner implements EveryFrameScript, FleetEventListener {
+	/*class HoldoutDefenseSpawner implements EveryFrameScript, FleetEventListener {
 		private final IntervalUtil spawnTimer = new IntervalUtil(5f, 5f); // Days till it respawns
 		private boolean fleetIsAlive = false;
 		private boolean instantSpawn;
@@ -442,7 +444,7 @@ public class XDP_gate implements SectorGeneratorPlugin {
 
 		@Override
 		public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {}
-	}
+	}*/
 }
 
 

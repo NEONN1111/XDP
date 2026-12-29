@@ -53,7 +53,7 @@ public class XDPInvictaConvIntel extends BaseIntelPlugin {
 	private PersonAPI findOrCreateInvictaPerson() {
 		PersonAPI invicta = null;
 
-		// Try to get Invicta from NSP_People first
+		// Try to get Invicta from XDP_People first
 		try {
 			invicta = XDP_People.getPerson(XDP_People.INVICTA);
 		} catch (Exception e) {

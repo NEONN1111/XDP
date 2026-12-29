@@ -37,16 +37,15 @@ public class CustomFleetsXDP_Gate {
 		// this goes way above the vanilla max number of ships in a fleet which causes issues with post-battle recovery, if you care about that
 		addMembersFromVariant(fleet, "xdp_hermod_standard", 1);
 		addMembersFromVariant(fleet, "xdp_superderelict_standard", 2);
-		addMembersFromVariant(fleet, "xdp_recluse_standard", 2);
-		addMembersFromVariant(fleet, "xdp_luminance_standard", 1);
-		addMembersFromVariant(fleet, "xdp_gleam_standard", 3);
-		addMembersFromVariant(fleet, "xdp_parasite_standard", 3);
 		addMembersFromVariant(fleet, "xdp_siegecarrier_standard", 1);
 		addMembersFromVariant(fleet, "xdp_rampartcarrier_standard", 1);
+		addMembersFromVariant(fleet, "xdp_recluse_standard", 2);
+		addMembersFromVariant(fleet, "xdp_luminance_standard", 1);
 		addMembersFromVariant(fleet, "xdp_carrierplatform_standard", 2);
+		addMembersFromVariant(fleet, "xdp_gleam_standard", 3);
+		addMembersFromVariant(fleet, "xdp_parasite_standard", 3);
 		Random random = Misc.random;
 		fleet.getMemoryWithoutUpdate().set("$xdp_nemetorFleet", true);
-		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_REP_IMPACT, true);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_HOLD_VS_STRONGER, true);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_SKIP_TRANSPONDER_STATUS_INFO, true);
@@ -83,9 +82,80 @@ public class CustomFleetsXDP_Gate {
 			SectorEntityToken planet = location.getEntityById("xdp_habplanet");
 			location.addEntity(fleet);
 			if (planet != null){
-				fleet.setLocation(planet.getLocation().x, planet.getLocation().y - 500);
+				fleet.setLocation(planet.getLocation().x, planet.getLocation().y - 750);
 				fleet.getAI().addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, planet, 1000000f, "standing vigil", null);
 			}
+
+
+
+
+
+
+	}
+
+	public static void spawnTrinarch() {
+		CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(Factions.DERELICT, "DEFENSE FLEET DF RC 1244", true);
+
+		LocationAPI location = Global.getSector().getStarSystem("vigil"); // needs a location to spawn at to not crash the game, so if this is going to be null anyways then just give up
+		if (location == null) return;
+
+		// add a fleet member with a custom name
+		FleetMemberAPI flag =  fleet.getFleetData().addFleetMember("xdp_trinarch_standard");
+		PersonAPI person =  Misc.getAICoreOfficerPlugin("alpha_core").createPerson("alpha_core",fleet.getFaction().getId(), random);
+
+		// add a ship and a fighter
+		// this goes way above the vanilla max number of ships in a fleet which causes issues with post-battle recovery, if you care about that
+		addMembersFromVariant(fleet, "xdp_derelictpursuit3_standard", 2);
+		addMembersFromVariant(fleet, "xdp_derelominator_standard", 2);
+		addMembersFromVariant(fleet, "rampart_Standard", 3);
+		addMembersFromVariant(fleet, "xdp_sevenship_standard", 2);
+		addMembersFromVariant(fleet, "xdp_silo_standard", 3);
+		addMembersFromVariant(fleet, "xdp_luminance_standard", 2);
+		addMembersFromVariant(fleet, "bastillon_Standard", 4);
+		addMembersFromVariant(fleet, "xdp_parasite_standard", 2);
+		addMembersFromVariant(fleet, "warden_Defense",6);
+		addMembersFromVariant(fleet, "picket_Assault", 4);
+		Random random = Misc.random;
+		fleet.getMemoryWithoutUpdate().set("$xdp_trinarchFleet", true);
+		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_HOLD_VS_STRONGER, true);
+		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true);
+		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_SKIP_TRANSPONDER_STATUS_INFO, true);
+		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_INTERACTION_DIALOG_CONFIG_OVERRIDE_GEN, new RemnantSeededFleetManager.RemnantFleetInteractionConfigGen());
+		// sets it so that fleet uses remnant FIDConfig, mainly so they don't try to run
+		DefaultFleetInflaterParams p = new DefaultFleetInflaterParams(); // super 100% necessary to actually have the fleet inflate
+		p.quality = 0.5f; // if you don't set the inflater, nothing happens and you won't get any officers or d-mods
+		fleet.setInflater(new DefaultFleetInflater(p));
+		if (fleet.getInflater() instanceof DefaultFleetInflater) {
+			DefaultFleetInflater dfi = (DefaultFleetInflater) fleet.getInflater();
+			DefaultFleetInflaterParams dfip = (DefaultFleetInflaterParams)dfi.getParams();
+			dfip.allWeapons = true;
+			dfip.averageSMods = 2;
+			dfip.quality = 3f;
+			DModManager.assumeAllShipsAreAutomated = true;
+		}
+		initRemnantFleetProperties(random, fleet, false); // makes fleet lose certain abilities like e-burn, behave more like remnant fleets
+		//FleetFactoryV3.addCommanderAndOfficers(fleet, params, random); // use params we set up to add officers to fleet ... turns out this wasn't necessary and shouldn't be used here.
+		fleet.getFleetData().setFlagship(flag); // make sure flagship is actually the flagship
+		fleet.setCommander(person); // put person we created back on commander slot
+		fleet.getFlagship().setCaptain(person); // and also on the flagship
+		for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()){
+			member.getRepairTracker().setCR(member.getRepairTracker().getMaxCR()); // set all ships to max cr
+		}
+		// we set the FIDConfig here so that the fleet doesn't try to retreat. normally, you only fight derelicts at salvage interactions where they can't retreat anyway
+		// you can also set other memory like making them always hostile to the player, ignored by other fleets, etc...
+
+		// makes fleet not need supplies or fuel or crew
+		// not sure why this says this - AI fleets never need these things.
+		FleetFactory.finishAndSync(fleet);
+
+		// add fleet to a star system and set its location
+
+		SectorEntityToken planet = location.getEntityById("xdp_holdout");
+		location.addEntity(fleet);
+		if (planet != null){
+			fleet.setLocation(planet.getLocation().x, planet.getLocation().y - 500);
+			fleet.getAI().addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, planet, 1000000f, "defending", null);
+		}
 
 
 

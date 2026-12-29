@@ -195,6 +195,12 @@
 			#"graphics/portraits/portrait_ai3b.png",
 		],
 	},
+	"custom":{
+    		#"buysAICores":true,
+    		"AICoreValueMult":0.75,
+    		"AICoreRepMult":1.5,
+    		"buysSurveyData":true,
+    },
 	"ranks":{
 		"ranks":{
 		},

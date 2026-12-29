@@ -30,7 +30,7 @@
     "xdp_rampartcarrier_standard":8,
     "xdp_siegecarrier_standard":8,
 
-    "xdp_derelictpursuit3_standard":6,
+    "xdp_derelictpursuit3_standard":5,
 
     "xdp_superderelict_standard":0.5,
     "xdp_superderelict_plasma":0.5,
@@ -42,8 +42,8 @@
     "xdp_guardian_standard":0.5
   },
   "combatCapital":{
+    "xdp_guardian_standard":1,
     "xdp_nemetor_standard":0.5,
-    "xdp_guardian_standard":0.5
   },
 
   # hybrid ships with good combat and cargo capacity
