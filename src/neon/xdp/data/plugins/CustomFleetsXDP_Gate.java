@@ -48,7 +48,7 @@ public class CustomFleetsXDP_Gate {
 		fleet.getMemoryWithoutUpdate().set("$xdp_nemetorFleet", true);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_HOLD_VS_STRONGER, true);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true);
-		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_SKIP_TRANSPONDER_STATUS_INFO, true);
+		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_SKIP_TRANSPONDER_STATUS_INFO, false);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_INTERACTION_DIALOG_CONFIG_OVERRIDE_GEN, new RemnantSeededFleetManager.RemnantFleetInteractionConfigGen());
 		// sets it so that fleet uses remnant FIDConfig, mainly so they don't try to run
 		DefaultFleetInflaterParams p = new DefaultFleetInflaterParams(); // super 100% necessary to actually have the fleet inflate
@@ -85,12 +85,6 @@ public class CustomFleetsXDP_Gate {
 				fleet.setLocation(planet.getLocation().x, planet.getLocation().y - 750);
 				fleet.getAI().addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, planet, 1000000f, "standing vigil", null);
 			}
-
-
-
-
-
-
 	}
 
 	public static void spawnTrinarch() {
@@ -119,7 +113,7 @@ public class CustomFleetsXDP_Gate {
 		fleet.getMemoryWithoutUpdate().set("$xdp_trinarchFleet", true);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_HOLD_VS_STRONGER, true);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true);
-		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_SKIP_TRANSPONDER_STATUS_INFO, true);
+		fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_SKIP_TRANSPONDER_STATUS_INFO, false);
 		fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_INTERACTION_DIALOG_CONFIG_OVERRIDE_GEN, new RemnantSeededFleetManager.RemnantFleetInteractionConfigGen());
 		// sets it so that fleet uses remnant FIDConfig, mainly so they don't try to run
 		DefaultFleetInflaterParams p = new DefaultFleetInflaterParams(); // super 100% necessary to actually have the fleet inflate
@@ -156,13 +150,6 @@ public class CustomFleetsXDP_Gate {
 			fleet.setLocation(planet.getLocation().x, planet.getLocation().y - 500);
 			fleet.getAI().addAssignment(FleetAssignment.ORBIT_AGGRESSIVE, planet, 1000000f, "defending", null);
 		}
-
-
-
-
-
-		// give the fleet an assignment (1000000f days ~= forever)
-		// the fleet tooltip will show it as "<relationship level>, doing something" - i.e. "Neutral, doing something"
 	}
 	public static void addMembersFromVariant(CampaignFleetAPI fleet, String variantID, int num) {
 		for (int i = 0; i < num; i++) {
