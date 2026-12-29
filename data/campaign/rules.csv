@@ -73,7 +73,7 @@ FireAll InvictaConvOptions",,,
 #InvictaConvLeave,InvictaConvOptions,,,,"100:defaultLeave:Leave",
 "#END SIERRA CONVERSATION",,,,,,
 ,,,,,,
-# this is wip ignore it pretty please,,,,,,
+# Invicta fleet interaction,,,,,,
 #xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1,"#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1"
 #xdp_invictaEncounterDesc2,#xdp_invictaEncounterDesc2,"#xdp_invictaEncounterDesc2","#xdp_invictaEncounterDesc2","#xdp_invictaEncounterDesc2","#xdp_invictaEncounterDesc2","#xdp_invictaEncounterDesc2"
 #xdp_invictaEncounterDesc3,BeginFleetEncounter3,"$xdp_invictaFleet score:1000","$global.gaPZ_scannedZiggurat = true
@@ -108,7 +108,7 @@ The operation proceeds with telemetry feeds, salvors' reports, and authorization
 ""Judging by the complexity of the components and the bizarre discharge pattern... this is the work of a team of specialists doing bleeding-edge work. It's amazing! A device like this, it's simply unheard of nowadays. Except,"" Tech looks abashed suddenly, ""Rumors. You know, people talk.""","xdp_ExploreContinue2:Continue",
 #xdp_exploreDescriptionContinue2,DialogOptionSelected,"$option == xdp_ExploreContinue2","SalvageSpecialInteraction","Your technology officer clears their throat, then continues ""I think I can get the main part of this device working again, though I can't claim to understand why it works. Not at all. The ship itself will be fit to fly, too, if we do the usual repairs. Should we proceed with recovery?""",,
 #xdp_PostShipRecoverySpecial,PostShipRecoverySpecial,"$srs_baseHullId == xdp_templar","TemplarCMD initEncounters",,,
-"#END this is wip ignore it pretty please",,,,,,
+"#END Invicta fleet interaction",,,,,,
 ,,,,,,
 # $xdp_invictaFleet score:1000,,,,,,
 #xdp_templar_commsOpen,OpenCommLink,"$entity.xdp_templar score:1000","EndConversation","The connection request hangs for some time then a wave of holo-noise flickers through the main display before generating a series of error codes. Your comms officer works their console in consternation.

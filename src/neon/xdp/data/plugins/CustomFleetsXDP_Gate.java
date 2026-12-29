@@ -24,7 +24,7 @@ public class CustomFleetsXDP_Gate {
 	 * 2) Call it from spawn()
 	 */
 	public static void spawnNemetor() {
-		CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(Factions.DERELICT, "DEFENSE FLEET DF RC 1157", true);
+		CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(Factions.DERELICT, "DEFENSE FLEET DF-RC-1157", true);
 
 		LocationAPI location = Global.getSector().getStarSystem("vigil"); // needs a location to spawn at to not crash the game, so if this is going to be null anyways then just give up
 		if (location == null) return;
@@ -94,7 +94,7 @@ public class CustomFleetsXDP_Gate {
 	}
 
 	public static void spawnTrinarch() {
-		CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(Factions.DERELICT, "DEFENSE FLEET DF RC 1244", true);
+		CampaignFleetAPI fleet = Global.getFactory().createEmptyFleet(Factions.DERELICT, "DEFENSE FLEET DF-RC-1244", true);
 
 		LocationAPI location = Global.getSector().getStarSystem("vigil"); // needs a location to spawn at to not crash the game, so if this is going to be null anyways then just give up
 		if (location == null) return;
