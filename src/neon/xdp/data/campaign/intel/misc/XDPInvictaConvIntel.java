@@ -4,6 +4,7 @@ import com.fs.starfarer.api.Global;
 
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin; // ADD THIS IMPORT
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.impl.campaign.intel.contacts.ContactIntel;
 import com.fs.starfarer.api.ui.ButtonAPI;
@@ -267,7 +268,7 @@ public class XDPInvictaConvIntel extends BaseIntelPlugin {
 	@Override
 	public Set<String> getIntelTags(SectorMapAPI map) {
 		Set<String> tags = super.getIntelTags(map);
-		//tags.add(Tags.INTEL_CONTACTS);
+		tags.add(Tags.INTEL_CONTACTS);
 		return tags;
 	}
 

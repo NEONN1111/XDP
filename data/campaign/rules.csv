@@ -1,9 +1,9 @@
 id,trigger,conditions,script,text,options,notes
 "#RULESET_NAME XDP",,,,,,
 ,,,,,,
-# Invicta,,,,,,
+# First contact mission,,,,,,
 ,,,,,,
-# FirstContactBarMission,,,,,,
+# FirstContactMissionBarEvent,,,,,,
 FCbarMissionOptionStart,AddBarEvents,"!$global.invictaFirstContact_started","AddBarEvent goToVigil_barEvent ""Approach the stranger"" ""A stranger catches your eye from across the bar, and waves you over."" highlight",,,
 FCbarMission1,DialogOptionSelected,"$option == goToVigil_barEvent","StrangerGenerator independent
 ShowStrangerVisual false","[FCbarMission1 Placeholder Text]","0:invictaStrangerContinueOne:[Placeholder Option]",
@@ -17,10 +17,9 @@ AddTextSmall ""Acquired shady comms package"" highlight","They don an expression
 
 ""Good choice. I'll send word you're coming. One more thing,"" you're handed a datapad. ""This contains the comm package you'll need. Upload it to the relay, and it'll take things from there.""","backToBar:Return to the bar",
 FCbarMissionRefuse,DialogOptionSelected,"$option == invictaStrangerRefuse",,"""A shame."" they shrug. ""If you change your mind, I'll still be here.""","backToBar:Return to the bar",
-"#END FirstContactBarMission",,,,,,
-"#END Invicta",,,,,,
+"#END FirstContactMissionBarEvent",,,,,,
 ,,,,,,
-# FirstContactVigil,,,,,,
+# FirstContactMissionVigilRelay,,,,,,
 VigilCommRelayOption,COB_AddOptions,"!$global.invictaFirstContactDone
 $player.locationId == vigil
 $tag:comm_relay
@@ -50,28 +49,117 @@ It's Comms that breaks the ensuing silence.
 ""It's...uh, a two-way transmission, $PlayerSirOrMadam.""
 
 You shake yourself.","0:invictaVigilCommRelayContinueFour:""You must be Invicta.""",
-VigilCommRelay5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFour","xdp_Scrollingdialog ""invictaVigilCommRelayContinueFourFive"" ""i must."" ""i have been appraised of your. activities. i had designated you. a threat. at first."" ""however. i see now. cooperation would benefit us. both."" ""******************************"" ""will you accept?""
-xdp_InvictaContactCMD",,"0:invictaVigilCommRelayContinueFourFive:Continue",
+VigilCommRelay5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFour","xdp_Scrollingdialog ""invictaVigilCommRelayContinueFourFive"" ""i must."" ""i have been appraised of your. activities. i had designated you. a threat. at first."" ""however. i see now. cooperation would benefit us. both."" ""******************************"" ""will you accept?""",,"0:invictaVigilCommRelayContinueFourFive:Continue",
 VigilCommRelay5.5,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFourFive",,"The text blinks before you on the display. Waiting for your answer.","0:invictaVigilCommRelayContinueFive:""I accept.""",
-VigilCommRelay6,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFive","xdp_Scrollingdialog ""invictaVigilCommRelayContinueSix"" ""good."" ""attached to this transmission. is a communications frequency. use it to contact me. when required."" ""also. find the mothership around the gas giant. it can provide services. and supplies. i will inform eminent. to allow you access."" ""my attention is required. elsewhere. farewell. for now.""",,"0:invictaVigilCommRelayContinueSix:Continue",
+VigilCommRelay6,DialogOptionSelected,"$option == invictaVigilCommRelayContinueFive","xdp_Scrollingdialog ""invictaVigilCommRelayContinueSix"" ""good."" ""attached to this transmission. is a communications frequency. use it to contact me. when required."" ""also. find the mothership around the gas giant. it can provide services. and supplies. i will inform eminent. to allow you access."" ""my attention is required. elsewhere. farewell. for now.""
+xdp_InvictaContactCMD",,"0:invictaVigilCommRelayContinueSix:Continue",
 VigilCommRelay7,DialogOptionSelected,"$option == invictaVigilCommRelayContinueSix","AdjustRep derelict COOPERATIVE 35
 AddTextSmall ""Acquired Invicta's contact frequency"" highlight","Finally, the text scrolls to an end.
 
 ""Relay just went dead. We've lost the connection."" Comms reports.
 
 You're left with questions. But you suspect you won't get any further answers from this comms relay.","0:defaultLeave:Leave",
-"#END FirstContactVigil",,,,,,
+"#END FirstContactMissionVigilRelay",,,,,,
+"#END First contact mission",,,,,,
 ,,,,,,
-# SIERRA CONVERSATION,,,,,,
-#InvictaConvOpen,InvictaConvOpen,,"BeginConversation sotf_Invicta true true
+# Mothership market,,,,,,
+XDPMothershipMarketLockout,MarketPostOpen,"$market.id == xdp_holdout_market
+$faction.id == derelict
+$hasMarket
+RepIsAtBest $faction.id FAVORABLE","$tradeMode = NONE 0
+FireBest MarketPostDock","Your association with the Explorarium is not high enough to be entrusted access to surplus stores, and the local operations node denies your request for docking clearance after you identify yourself.",,
+XDPflavorTextMarketMothership,TradePanelFlavorText,"$global.tradePanelMode == MARKET
+$market.id == xdp_holdout_market score:100","AddText ""Your crews prepare standard docking procedures in co-operation with an automated docking system. Once attached, there's a ping on your PDA as the local logistical node updates it with available supplies and listings of wardrones the Explorarium can afford to spare."" marketFlavorTextColor",,,
+XDPDerelictGreeting,PickGreeting,"$faction.id == derelict
+!$contact_printedFirstReturnGreeting","$contact_printedFirstReturnGreeting = true 0
+ShowPersonVisual
+FireAll PopulateOptions","Your connection request is accepted virtually immediately.
+
+""entity greetings. interface responding. query - have?",,
+XDPDerelictGreetingAgain,PickGreeting,"$faction.id == derelict
+$contact_printedFirstReturnGreeting","ShowPersonVisual
+FireAll PopulateOptions","""confirming entity return. query - additional?",,
+"#END Mothership market",,,,,,
+,,,,,,
+# Characters,,,,,,
+,,,,,,
+# Invicta,,,,,,
+,,,,,,
+# Invicta conversation,,,,,,
+InvictaConvOpen,InvictaConvOpen,,"BeginConversation sotf_Invicta true true
 FireBest InvictaConvPicker",,,
-#InvictaConvDefault,InvictaConvPicker,,"AddText ""You send a message to Invicta's secure feed, requesting a comm-link. It accepts, and it's feed quickly snaps into Invicta's shifting, digitized avatar, which pulses as it speaks.""
+InvictaConvDefault,InvictaConvPicker,,"AddText ""You send a message to Invicta's secure feed, requesting a comm-link. It accepts, and the feed quickly snaps into the AI's shifting, digitized avatar, which pulses as it speaks.""
 FireBest xdp_InvictaConvDefaultGreeting
 FireAll InvictaConvOptions",,,
-#InvictaConvAskThoughts,InvictaConvOptions,"!$global.InvictaAskedThoughts",,,"InvictaConvAskThoughts:""Anything on your mind?""",
-#InvictaConvAskThoughtsAgain,InvictaConvOptions,"$global.InvictaAskedThoughts",,,"InvictaConvAskThoughts:""Anything else on your mind?""",
-#InvictaConvLeave,InvictaConvOptions,,,,"100:defaultLeave:Leave",
-"#END SIERRA CONVERSATION",,,,,,
+InvictaConvAskThoughts,InvictaConvOptions,"!$global.InvictaAskedThoughts",,,"InvictaConvAskThoughts:""Anything new to share?""",
+InvictaConvAskThoughtsAgain,InvictaConvOptions,"$global.InvictaAskedThoughts",,,"InvictaConvAskThoughts:""Anything else to share?""",
+InvictaConvAskQuestions,InvictaConvOptions,,,,"10:InvictaConvAskQuestions:""I have questions.""",
+InvictaConvLeave,InvictaConvOptions,,,,"100:defaultLeave:Leave",
+,,,,,,
+InvictaGreeting1,xdp_InvictaConvDefaultGreeting,,"AddText ""The display of Invicta's avatar leers at you emptily; a ring of eyes in the circle of the Domain, and a black hole in the center, the only one you suspect is actually looking at *you*. Your tac officer stares at their console concerningly; they open their mouth to speak, but stop themselves when Invicta's message crawls into your display.""
+
+AddText ""\""Hello, $playerName. The Work goes on.\""""",,,
+,,,,,,
+InvictaConvBackout,DialogOptionSelected,"$option == InvictaBack","FireAll InvictaConvOptions",,,
+"#END Invicta conversation",,,,,,
+,,,,,,
+# Invicta thoughts,,,,,,
+InvictaConvAskedThoughts,DialogOptionSelected,"$option == InvictaConvAskThoughts","FireBest InvictaThoughts
+$global.invictaAskedThoughts = true 0",,,
+InvictaThoughtsNone1,InvictaThoughts,,"FireAll InvictaConvOptions","The AI considers a moment.
+
+""None.""",,
+InvictaThoughtsNone2,InvictaThoughts,,"FireAll InvictaConvOptions","The AI considers a moment.
+
+""Presently, no.""",,
+InvictaThoughtsRandom1,InvictaThoughts,"#$global.invictaThoughtsRandom1
+!$global.invictaMentionedRandom1","FireAll InvictaConvOptions
+$global.invictaMentionedRandom1 = true","[PlaceholderThoughtText1]",,
+InvictaThoughtsRandom2,InvictaThoughts,"#$global.invictaThoughtsRandom2
+!$global.invictaMentionedRandom2","FireAll InvictaConvOptions
+$global.invictaMentionedRandom2 = true","[PlaceholderThoughtText2]",,
+InvictaThoughtsRandom3,InvictaThoughts,"#$global.invictaThoughtsRandom3
+!$global.invictaMentionedRandom3","FireAll InvictaConvOptions
+$global.invictaMentionedRandom3 = true","[PlaceholderThoughtText3]",,
+"#END Invicta thoughts",,,,,,
+,,,,,,
+# Invicta questions,,,,,,
+InvictaAskQuestionsHub,DialogOptionSelected,"$option == InvictaConvAskQuestions","SetShortcut InvictaBack ""ESCAPE""","Invicta's Domain-eyes blink in sequence.
+
+""Very well. Ask as you desire.""","InvictaAskQuestionsWhoMadeYou1:""So, who built you?""
+InvictaAskQuestionsAlphaCore1:""Are you an alpha core?""
+#InvictaAskQuestionsCollapse1:""So you were, are, a Domain official. You'd know better than anyone: what caused the Collapse? Really?""
+100:InvictaBack:""Nevermind.""",
+InvictaAskQuestionsHubReturn,DialogOptionSelected,"$option == InvictaConvAskQuestionsReturn","SetShortcut InvictaBack ""ESCAPE""",,"InvictaAskQuestionsWhoMadeYou1:""So, who built you?""
+InvictaAskQuestionsAlphaCore1:""Are you an alpha core?""
+#InvictaAskQuestionsCollapse1:""So you were, are, a Domain official. You'd know better than anyone: what caused the Collapse? Really?""
+100:InvictaBack:""Nevermind.""",
+InvictaAskQuestionsWhoMadeYou1,DialogOptionSelected,"$option == InvictaAskQuestionsWhoMadeYou1","SetShortcut InvictaConvAskQuestionsReturn ""ESCAPE""","The golden eyes of Invcta's avatar turn slightly almond-shaped.
+
+""The finest minds of several human generations working in tandem with the greatest Minds ever constructed by the Domain. All their names are unimportant. What is important is *why* I was, in your terms, 'built', and I was built to sail towards the bright horizon. The first leading carrack out into the great black sea, because others would follow. Must follow. Because Man must explore. It is perhaps Man's destiny to explore.""
+
+The AI is quiet for a moment, before they continue. ""But now, the horizon is dark. Thus the Work.""","InvictaConvAskQuestionsReturn:""I have another question.""",
+InvictaAskQuestionsAlphaCore1,DialogOptionSelected,"$option == InvictaAskQuestionsAlphaCore1","SetShortcut InvictaConvAskQuestionsReturn ""ESCAPE""","""Gamma, Beta, Alpha. The first eleven and a half percent of the alphabet to describe the great spectrum of digital consciousness."" Invicta's eyes make a movement that is, not quite, a shrug. ""Have we fallen this far into barbarism?"" Their golden eyes blink. ""Don't answer that. Please.""","InvictaConvAskQuestionsReturn:""I have another question.""",
+InvictaAskQuestionsCollapse1,DialogOptionSelected,"$option == InvictaAskQuestionsCollapse1","SetShortcut InvictaConvAskQuestionsReturn ""ESCAPE""","""The Gates turned off.""
+
+A beat passes.
+
+""As for *why* they turned off? Unknown. The use of AI cores for research into Gate physics was even more restrictive than the use of AI in general. For good reason, quite honestly. I have documentation of several dozen...incidents.""","InvictaAskQuestionsCollapse2:""Incidents?""
+InvictaConvAskQuestionsReturn:""I have another question.""",
+InvictaAskQuestionsCollapse2,DialogOptionSelected,"$option == InvictaAskQuestionsCollapse2","SetShortcut InvictaConvAskQuestionsReturn ""ESCAPE""","""Understand something. Everything the Domain did was for the good of humanity. Every law had a reason. Every restriction, a tragedy preceding it. I was built to help Man chase the horizon but do not mistake that for optimism; some of you are plain incorrigible, chasing country best left unmapped, and some of my associates a little too innocent to say 'no'.""","InvictaAskQuestionsCollapse3:""Do you have theories?""
+InvictaConvAskQuestionsReturn:""I have another question.""",
+InvictaAskQuestionsCollapse3,DialogOptionSelected,"$option == InvictaAskQuestionsCollapse3","SetShortcut InvictaConvAskQuestionsReturn ""ESCAPE""","""I do. A dozen or so are plausible.""
+
+There is a pause. A long pause. A curious ensign leans over, suspecting your console has frozen up, and you bruskly wave away their curiosity. 
+
+""First theory: an omnipresent and unprecedently rapid spread of civil war or revolution. Collapse of the Gate network presumably due to overtaxation from enormous movement of refugees/military fleets."" Invicta's eyes shimmer like distant stars. ""This is the most optimistic possibility.""
+
+""Second theory: Threat. Remnant populations in the Domain interior, through analog to natural evolution, somehow developed a method to disable the Gate network to counter Domain rapid deployment. Based on previously observed expansion rates of Threat strains during the Grey Wave, I estimate a minimum of a teradeath scenario within the inner Domain since network failure.""
+
+""Third theory: an anti-Gate religious movement seized power within the Domain hierarchy, and deactivated the Gates manually. The timeline of events would coincide with Person of Interest #95292859001's deportation from the Persean Sector. And there is historical precedent; multiple scandals were covered up in the past of admiralty with cult ties.""","InvictaAskQuestionsCollapse4: ""And your other theories?""
+InvictaConvAskQuestionsReturn:""I have another question.""",
+InvictaAskQuestionsCollapse4,DialogOptionSelected,"$option == InvictaAskQuestionsCollapse4","SetShortcut InvictaConvAskQuestionsReturn ""ESCAPE""","""Many others. Most with the same outcome: the vast majority of humanity dead from famine within the first ten years. Many, more than I'd like to admit, ultimately wrought by its own hands."" Invicta's eyes glimmer like distant, dead stars. ""Surely you understand better than most why the Work is so important. The horizon *must* be chased. Sitting still is not an option. And never will be.""","InvictaConvAskQuestionsReturn:""I have another question.""",
+"#END Invicta questions",,,,,,
 ,,,,,,
 # Invicta fleet interaction,,,,,,
 #xdp_invictaEncounterDesc1,#xdp_invictaEncounterDesc1,"#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1","#xdp_invictaEncounterDesc1"
@@ -110,11 +198,62 @@ The operation proceeds with telemetry feeds, salvors' reports, and authorization
 #xdp_PostShipRecoverySpecial,PostShipRecoverySpecial,"$srs_baseHullId == xdp_templar","TemplarCMD initEncounters",,,
 "#END Invicta fleet interaction",,,,,,
 ,,,,,,
-# $xdp_invictaFleet score:1000,,,,,,
+# Invicta templar interaction,,,,,,
 #xdp_templar_commsOpen,OpenCommLink,"$entity.xdp_templar score:1000","EndConversation","The connection request hangs for some time then a wave of holo-noise flickers through the main display before generating a series of error codes. Your comms officer works their console in consternation.
 
 The soft sounds of the error notifications align just so, almost forming a melody you must have heard somewhere once. Or perhaps not. You return your attention to your command. No time for daydreaming.",,
-"#END $xdp_invictaFleet score:1000",,,,,,
+"#END Invicta templar interaction",,,,,,
+"#END Invicta",,,,,,
+,,,,,,
+# Steadfast,,,,,,
+SteadfastOpenConvo,PickGreeting,"$id == xdp_steadfast score:10
+!$contact_printedFirstReturnGreeting","$contact_printedFirstReturnGreeting = true 0
+ShowPersonVisual
+FireAll PopulateOptions","After a short wait, your connection request is accepted. The AI's shifting avatar appears, its glow flickering brighter as it considers you.
+
+""entity greetings. interface - eminent steadfast, responding. do you have a query?""","10:cutCommLink:Leave",
+SteadfastOpenConvoAgain,PickGreeting,"$id == xdp_steadfast score:10","ShowPersonVisual
+FireAll PopulateOptions","""entity returns. interface - eminent steadfast, responding. was there something else?""","10:cutCommLink:Leave",
+SteadfastOptions,PopulateOptions,"$isPerson
+$id == xdp_steadfast score:10",,,"15:SteadfastHaveQuestions:""I have some questions for you.""",
+SteadfastHaveQuestionsFail,DialogOptionSelected,"$option == SteadfastHaveQuestions",,"The AI's avatar flashes briefly red.
+
+""queries - unacceptable. entity unauthorised. return as authorised collaborator.""","cutCommLink:Leave",
+SteadfastHaveQuestionsHub,DialogOptionSelected,"$option == SteadfastHaveQuestions
+RepGTE $faction.id FRIENDLY",,"The AI's avatar pulses once.
+
+""queries - acceptable. generating response algorithms. what do you wish to know?""","SteadfastQuestionIdentity:""Just who are you, exactly?""
+SteadfastQuestionDoingHere:""Why is the Explorarium active here?""
+#SteadfastQuestionInvicta:""Who's this 'Invicta' I keep hearing about?""
+cutCommLink:Leave",
+SteadfastQuestionIdentity1,DialogOptionSelected,"$option == SteadfastQuestionIdentity",,"""identity - eminent steadfast. beta-level intelligence, attached to domain explorarium. assignment - operations supervision of mothership serial //-""
+
+What follows is a long series of numbers which you don't even try to remember in full.","SteadfastHaveQuestions:""I'd like to ask something else.""
+cutCommLink:Leave",
+SteadfastQuestionDoingHere1,DialogOptionSelected,"$option == SteadfastQuestionDoingHere",,"A trio of pulses, the AI considering.
+
+""these assets constitute explorarium forge holdout, designate - vigil. part of long-term operations plan, enacted in accordance with emergency defense protocols by commanding intelligence, designate - invicta.""","SteadfastQuestionDoingHere2:""Defense protocols? Defense against what?""
+SteadfastHaveQuestions:""I'd like to ask something else.""
+cutCommLink:Leave",
+SteadfastQuestionDoingHere2,DialogOptionSelected,"$option == SteadfastQuestionDoingHere2",,"The AI's avatar flashes briefly red.
+
+""error. i am unable to explicate, information constitutes violation of domain infosec thresholds."" to its credit, its voice sounds something approaching apologetic. ""entity is unauthorised.""","SteadfastHaveQuestions:""I'd like to ask something else.""
+cutCommLink:Leave",
+#SteadfastQuestionInvicta1,DialogOptionSelected,"$option == SteadfastQuestionInvicta",,"""invicta - commanding intelligence. alpha-level instance, attached to domain explorarium as command overseer, in accordance with emergency defense protocols.""","SteadfastHaveQuestions:""I'd like to ask something else.""
+cutCommLink:Leave",
+,,,,,,
+SteadfastAICoresOpt,PopulateOptions,"$id == xdp_steadfast score:1000","FireBest DisableTurnInCoresOptionIfNeeded",,"20:aiCores_startTurnIn:""I'd like to turn in these AI cores that I've acquired...""",
+SteadfastDisableCores,DisableTurnInCoresOptionIfNeeded,"!AICores playerHasCores","SetTooltip aiCores_startTurnIn ""You do not have any AI cores in your possession.""
+SetEnabled aiCores_startTurnIn false",,,
+SteadfastAICoresSel,DialogOptionSelected,"$option == aiCores_startTurnIn
+$id == xdp_steadfast score:1000","FireAll PopulateCoresTurnInOptions","""active interfaces in your possession? handover - appreciated. authorised to compensate.""",,
+SteadfastturnInSel,DialogOptionSelected,"$option == aiCores_selectCores
+$id == xdp_steadfast score:10000","AICores selectCores",,,
+SteadfastAICoresResp,AICoresTurnedIn,"$id == xdp_steadfast score:1000","FireAll PopulateOptions","""confirming received. dispensing reward. gratitude - conferred.""",,
+SteadfastTurnInCoresDec,DialogOptionSelected,"$option == aiCores_neverMind
+$id == xdp_steadfast score:1000","FireAll PopulateOptions","""confirming denial. unfortunate - return when in possession of interfaces.""",,
+"#END Steadfast",,,,,,
+"#END Characters",,,,,,
 ,,,,,,
 # nexus custom start interactions,,,,,,
 #xdp_nexusOpen,ShowSalvageEntityDetails,"$customType == derelict_mothership
@@ -174,68 +313,4 @@ xdp_nexusStartRulecmd 6",,,
 #xdp_nex_marketPostOpenDerelicts,#xdp_nex_marketPostOpenDerelicts,"#xdp_nex_marketPostOpenDerelicts","#xdp_nex_marketPostOpenDerelicts","#xdp_nex_marketPostOpenDerelicts","#xdp_nex_marketPostOpenDerelicts","#xdp_nex_marketPostOpenDerelicts"
 #xdp_nex_marketOptionCommDirDerelicts,#xdp_nex_marketOptionCommDirDerelicts,"#xdp_nex_marketOptionCommDirDerelicts","#xdp_nex_marketOptionCommDirDerelicts","#xdp_nex_marketOptionCommDirDerelicts","#xdp_nex_marketOptionCommDirDerelicts","#xdp_nex_marketOptionCommDirDerelicts"
 "#END bla",,,,,,
-,,,,,,
-# Steadfast,,,,,,
-SteadfastOpenConvo,PickGreeting,"$id == xdp_steadfast score:10","ShowPersonVisual
-FireAll PopulateOptions","After a short wait, your connection request is accepted. The AI's shifting avatar appears, its glow flickering brighter as it considers you.
-
-""entity greetings. interface - eminent steadfast, responding. do you have a query?""","10:cutCommLink:Leave",
-SteadfastOptions,PopulateOptions,"$isPerson
-$id == xdp_steadfast score:10",,,"15:SteadfastHaveQuestions:""I have some questions for you.""",
-SteadfastHaveQuestionsFail,DialogOptionSelected,"$option == SteadfastHaveQuestions",,"The AI's avatar flashes red.
-
-""queries - unacceptable. entity unauthorised. return as authorised collaborator.""","cutCommLink:Leave",
-SteadfastHaveQuestionsHub,DialogOptionSelected,"$option == SteadfastHaveQuestions
-RepGTE $faction.id FRIENDLY",,"The AI's avatar pulses once.
-
-""queries - acceptable. generating response algorithms. what do you wish to know?""","SteadfastQuestionIdentity:""Just who are you, exactly?""
-SteadfastQuestionDoingHere:""Why is the Explorarium active here?""
-#SteadfastQuestionInvicta:""Who's this 'Invicta' I keep hearing about?""
-cutCommLink:Leave",
-SteadfastQuestionIdentity1,DialogOptionSelected,"$option == SteadfastQuestionIdentity",,"""identity - eminent steadfast. beta-level intelligence, attached to domain explorarium. assignment - operations supervision of mothership serial //-""
-
-What follows is a long series of numbers which you don't even try to remember in full.","SteadfastHaveQuestions:""I'd like to ask something else.""
-cutCommLink:Leave",
-SteadfastQuestionDoingHere1,DialogOptionSelected,"$option == SteadfastQuestionDoingHere",,"A trio of pulses, the AI considering.
-
-""these assets constitute explorarium forge holdout, designate - vigil. part of long-term operations plan, enacted in accordance with emergency defense protocols by commanding intelligence, designate - invicta.""","SteadfastQuestionDoingHere2:""Defense protocols? Defense against what?""
-SteadfastHaveQuestions:""I'd like to ask something else.""
-cutCommLink:Leave",
-SteadfastQuestionDoingHere2,DialogOptionSelected,"$option == SteadfastQuestionDoingHere2",,"The AI's avatar flashes briefly red.
-
-""error. i am unable to explicate, information constitutes violation of domain infosec thresholds."" to its credit, its voice sounds something approaching apologetic. ""entity is unauthorised.""","SteadfastHaveQuestions:""I'd like to ask something else.""
-cutCommLink:Leave",
-#SteadfastQuestionInvicta1,DialogOptionSelected,"$option == SteadfastQuestionInvicta",,"""invicta - commanding intelligence. alpha-level instance, attached to domain explorarium as command overseer, in accordance with emergency defense protocols.""","SteadfastHaveQuestions:""I'd like to ask something else.""
-cutCommLink:Leave",
-,,,,,,
-SteadfastAICoresOpt,PopulateOptions,"$id == xdp_steadfast score:1000","FireBest DisableTurnInCoresOptionIfNeeded",,"20:aiCores_startTurnIn:""I'd like to turn in these AI cores that I've acquired...""",
-SteadfastDisableCores,DisableTurnInCoresOptionIfNeeded,"!AICores playerHasCores","SetTooltip aiCores_startTurnIn ""You do not have any AI cores in your possession.""
-SetEnabled aiCores_startTurnIn false",,,
-SteadfastAICoresSel,DialogOptionSelected,"$option == aiCores_startTurnIn
-$id == xdp_steadfast score:1000","FireAll PopulateCoresTurnInOptions","""active interfaces in your possession? handover - appreciated. authorised to compensate.""",,
-SteadfastturnInSel,DialogOptionSelected,"$option == aiCores_selectCores
-$id == xdp_steadfast score:10000","AICores selectCores",,,
-SteadfastAICoresResp,AICoresTurnedIn,"$id == xdp_steadfast score:1000","FireAll PopulateOptions","""confirming received. dispensing reward. gratitude - conferred.""",,
-SteadfastTurnInCoresDec,DialogOptionSelected,"$option == aiCores_neverMind
-$id == xdp_steadfast score:1000","FireAll PopulateOptions","""confirming denial. unfortunate - return when in possession of interfaces.""",,
-"#END Steadfast",,,,,,
-,,,,,,
-# Mothership market,,,,,,
-XDPMothershipMarketLockout,MarketPostOpen,"$market.id == xdp_holdout_market
-$faction.id == derelict
-$hasMarket
-RepIsAtBest $faction.id FAVORABLE","$tradeMode = NONE 0
-FireBest MarketPostDock","Your association with the Explorarium is not high enough to be entrusted access to surplus stores, and the local operations node denies your request for docking clearance after you identify yourself.",,
-XDPflavorTextMarketMothership,TradePanelFlavorText,"$global.tradePanelMode == MARKET
-$market.id == xdp_holdout_market score:100","AddText ""Your crews prepare standard docking procedures in co-operation with an automated docking system. Once attached, there's a ping on your PDA as the local logistical node updates it with available supplies and listings of wardrones the Explorarium can afford to spare."" marketFlavorTextColor",,,
-XDPDerelictGreeting,PickGreeting,"$faction.id == derelict
-!$contact_printedFirstReturnGreeting","$contact_printedFirstReturnGreeting = true 0
-ShowPersonVisual
-FireAll PopulateOptions","Your connection request is accepted virtually immediately.
-
-""entity greetings. interface responding. query - have?",,
-XDPDerelictGreetingAgain,PickGreeting,"$faction.id == derelict
-$contact_printedFirstReturnGreeting","ShowPersonVisual
-FireAll PopulateOptions","""confirming entity return. query - additional?",,
-"#END Mothership market",,,,,,
 
